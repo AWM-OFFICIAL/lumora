@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora — Feel Lighter, Every Day</title>
+<meta name="description" content="Lumora is your mental wellness companion: an empathetic AI to talk to, mood insights, a private journal, and real therapists — available whenever you need light.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23122A1D'/><circle cx='32' cy='32' r='12' fill='none' stroke='%234ADE80' stroke-width='3'/><circle cx='32' cy='32' r='21' fill='none' stroke='%234ADE80' stroke-width='2' opacity='.45'/></svg>">
+<link rel="preload" as="image" href="images/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F5F8F3; --mist:#E3EDE2; --forest:#1C3A29; --deep:#122A1D;
+  --ink:#182620; --glow:#4ADE80; --glow-soft:#9BE8B7; --gold:#E8C77D; --muted:#51665A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--canvas);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;font-size:1.06rem;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:400;line-height:1.12}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+::selection{background:var(--glow);color:var(--deep)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+.eyebrow{font-size:.78rem;letter-spacing:.38em;text-transform:uppercase;color:var(--forest);font-weight:400}
+.dark .eyebrow{color:var(--glow-soft)}
+
+/* reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* nav */
+header{position:sticky;top:0;z-index:30;background:rgba(245,248,243,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--mist)}
+nav{max-width:1100px;margin:0 auto;padding:1.05rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.wordmark{font-family:'Fraunces',serif;font-size:1.4rem;letter-spacing:.3em;text-decoration:none}
+.wordmark span{color:var(--glow);text-shadow:0 0 14px rgba(74,222,128,.5)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a:hover{color:var(--forest)}
+.btn{display:inline-block;background:var(--forest);color:#fff;text-decoration:none;padding:.85rem 2.2rem;font-size:.84rem;letter-spacing:.18em;text-transform:uppercase;border-radius:999px;border:1px solid var(--forest);transition:.25s}
+.btn:hover{background:var(--deep);box-shadow:0 10px 30px -12px rgba(28,58,41,.6)}
+.btn-glow{background:var(--glow);border-color:var(--glow);color:var(--deep);font-weight:500}
+.btn-glow:hover{background:var(--glow-soft);border-color:var(--glow-soft);box-shadow:0 10px 34px -10px rgba(74,222,128,.7)}
+.nav-toggle{display:none;background:none;border:1px solid var(--forest);border-radius:999px;color:var(--ink);font:inherit;padding:.35rem .9rem;letter-spacing:.12em;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
+.hero .bg{position:absolute;inset:0;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;animation:heroZoom 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,42,29,.72) 0%,rgba(18,42,29,.42) 45%,rgba(18,42,29,.08) 100%),linear-gradient(180deg,transparent 65%,var(--canvas) 100%)}
+.hero .wrap{position:relative;z-index:1;color:#fff;padding-top:4rem;padding-bottom:7rem}
+.hero .eyebrow{color:var(--glow-soft)}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:300;max-width:14ch;margin:1.4rem 0 1.2rem}
+.hero h1 em{font-style:italic;color:var(--glow-soft)}
+.hero p{max-width:44ch;margin-bottom:2.4rem;color:#EAF4EC;font-size:1.15rem}
+.hero .actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero .ghost{display:inline-block;padding:.85rem 2.2rem;font-size:.84rem;letter-spacing:.18em;text-transform:uppercase;border-radius:999px;border:1px solid rgba(255,255,255,.55);text-decoration:none;transition:.25s}
+.hero .ghost:hover{border-color:var(--glow-soft);color:var(--glow-soft)}
+
+/* split feature (AI companion / journal / support) */
+.split{padding:6.5rem 0}
+.split .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.split h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:1rem 0 1.1rem}
+.split h2 em{font-style:italic;color:var(--forest)}
+.split p{max-width:48ch;color:var(--muted)}
+.split ul{list-style:none;margin-top:1.5rem;display:grid;gap:.6rem;color:var(--ink)}
+.split li::before{content:"— ";color:var(--glow);font-weight:500}
+.imgcard{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(24,38,32,.45)}
+.imgcard::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.float{animation:floaty 8s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.glowbox{position:relative}
+.glowbox::before{content:"";position:absolute;inset:-14%;background:radial-gradient(circle,rgba(74,222,128,.28),transparent 65%);filter:blur(30px);z-index:-1}
+
+/* always available */
+.always{background:var(--deep);color:#EAF4EC;padding:6.5rem 0}
+.always .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center}
+.always h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:1rem 0 1.1rem}
+.always h2 em{font-style:italic;color:var(--glow-soft)}
+.always p{color:#BFD4C4;max-width:46ch}
+.always .time{font-family:'Fraunces',serif;font-style:italic;font-size:1.25rem;color:var(--gold);margin-top:1.6rem;display:block}
+
+/* mood tracking */
+.mood{padding:6.5rem 0;position:relative;background:linear-gradient(180deg,var(--canvas),var(--mist))}
+.mood .head{text-align:center;max-width:640px;margin:0 auto 3.2rem}
+.mood .head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin-top:1rem}
+.mood .head h2 em{font-style:italic;color:var(--forest)}
+.mood .imgcard{max-width:900px;margin:0 auto}
+.mood .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;max-width:900px;margin:2.5rem auto 0}
+.mood .card{background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border:1px solid rgba(28,58,41,.12);border-radius:16px;padding:1.5rem 1.4rem}
+.mood .card h3{font-size:1.2rem;margin-bottom:.4rem}
+.mood .card p{font-size:.95rem;color:var(--muted)}
+
+/* journal — asymmetric overlap */
+.journal{padding:7rem 0 6rem;position:relative;overflow:hidden}
+.journal .blob{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--mist),transparent 70%);z-index:0}
+.journal .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:center;position:relative}
+.journal .imgside{position:relative;z-index:1}
+.journal .textside{position:relative;z-index:2;background:rgba(245,248,243,.92);backdrop-filter:blur(6px);border:1px solid var(--mist);border-radius:22px;padding:2.8rem 2.6rem;margin-left:-4.5rem;box-shadow:0 24px 50px -30px rgba(24,38,32,.35)}
+.journal h2{font-size:clamp(1.9rem,4.5vw,2.6rem);margin:1rem 0 1rem}
+.journal h2 em{font-style:italic;color:var(--forest)}
+.journal p{color:var(--muted)}
+
+/* privacy */
+.privacy{background:var(--mist);padding:6.5rem 0}
+.privacy .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.privacy .glass{background:rgba(255,255,255,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:26px;padding:1.4rem;box-shadow:0 30px 60px -34px rgba(24,38,32,.4)}
+.privacy .glass .imgcard{box-shadow:none}
+.privacy h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:1rem 0 1.1rem}
+.privacy h2 em{font-style:italic;color:var(--forest)}
+.privacy ul{list-style:none;margin-top:1.5rem;display:grid;gap:.9rem}
+.privacy li{background:rgba(255,255,255,.7);border:1px solid rgba(28,58,41,.1);border-radius:999px;padding:.7rem 1.4rem;font-size:.98rem}
+.privacy li::before{content:"✓ ";color:var(--glow);font-weight:500}
+
+/* healing */
+.healing{padding:7rem 0;text-align:center}
+.healing .imgwrap{max-width:560px;margin:2.6rem auto 0;animation:breatheScale 9s ease-in-out infinite}
+@keyframes breatheScale{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.03) translateY(-8px)}}
+.healing h2{font-size:clamp(2rem,5vw,3rem);max-width:22ch;margin:1rem auto 1.1rem}
+.healing h2 em{font-style:italic;color:var(--forest)}
+.healing p{max-width:52ch;margin:0 auto;color:var(--muted)}
+
+/* community */
+.community{position:relative;overflow:hidden;color:#fff}
+.community img{width:100%;height:520px;object-fit:cover}
+.community .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,42,29,.25) 0%,rgba(18,42,29,.78) 100%)}
+.community .content{position:absolute;inset:auto 0 0 0;padding:0 1.5rem 3.5rem;text-align:center}
+.community h2{font-size:clamp(1.9rem,4.5vw,2.7rem)}
+.community h2 em{font-style:italic;color:var(--glow-soft)}
+.community p{max-width:52ch;margin:.8rem auto 0;color:#DFEDE2}
+
+/* app showcase */
+.app{padding:7rem 0;background:linear-gradient(180deg,var(--canvas),var(--mist) 130%)}
+.app .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.app .phone{animation:floaty 9s ease-in-out infinite;border-radius:26px;overflow:hidden;box-shadow:0 44px 80px -40px rgba(24,38,32,.55);transform-origin:center;position:relative}
+.app .phone:hover{animation-play-state:paused}
+.app h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:1rem 0 1.1rem}
+.app h2 em{font-style:italic;color:var(--forest)}
+.app p{color:var(--muted);max-width:46ch}
+.badges{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.badge{display:inline-flex;flex-direction:column;text-decoration:none;background:var(--deep);color:#fff;border-radius:14px;padding:.6rem 1.5rem;line-height:1.3;transition:.2s}
+.badge:hover{background:var(--forest)}
+.badge small{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--glow-soft)}
+.badge strong{font-family:'Fraunces',serif;font-weight:500;font-size:1.02rem}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;text-align:center;color:#fff}
+.cta img.bg{width:100%;height:560px;object-fit:cover}
+.cta .overlay{position:absolute;inset:0;background:rgba(18,42,29,.55)}
+.cta .content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 1.5rem}
+.cta h2{font-size:clamp(2.2rem,6vw,3.6rem);max-width:18ch;margin-bottom:1rem}
+.cta h2 em{font-style:italic;color:var(--glow-soft)}
+.cta p{max-width:44ch;margin-bottom:2.4rem;color:#EAF4EC}
+.particle{position:absolute;border-radius:50%;background:var(--glow-soft);opacity:.7;animation:rise 11s linear infinite;box-shadow:0 0 10px rgba(155,232,183,.9)}
+@keyframes rise{from{transform:translateY(0);opacity:.75}to{transform:translateY(-540px);opacity:0}}
+
+/* footer */
+footer{position:relative;padding:4.5rem 1.5rem 3rem;text-align:center;overflow:hidden}
+footer .waves{position:absolute;inset:0;background:url('images/waves-bg.webp') center/cover no-repeat;opacity:.08;pointer-events:none}
+footer .wordmark{font-size:1.2rem;position:relative}
+.foot-links{list-style:none;display:flex;gap:2rem;justify-content:center;margin:1.8rem 0;flex-wrap:wrap;position:relative}
+.foot-links a{text-decoration:none;font-size:.82rem;letter-spacing:.15em;text-transform:uppercase}
+.foot-links a:hover{color:var(--forest)}
+footer small{display:block;color:var(--muted);font-size:.85rem;position:relative}
+footer .crisis{position:relative;font-size:.85rem;color:var(--muted);max-width:60ch;margin:0 auto 1.6rem}
+
+@media (max-width:900px){
+  .split .wrap,.always .wrap,.privacy .wrap,.app .wrap{grid-template-columns:1fr;gap:2.6rem}
+  .journal .wrap{grid-template-columns:1fr}
+  .journal .textside{margin:-3rem 1rem 0;padding:2.2rem 1.8rem}
+  .mood .cards{grid-template-columns:1fr}
+  .split.flip .wrap div:first-child{order:2}
+}
+@media (max-width:767px){
+  .nav-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--canvas);flex-direction:column;padding:1.2rem 1.5rem 1.6rem;gap:1rem;border-bottom:1px solid var(--mist)}
+  .nav-links.open{display:flex}
+  .hero{min-height:76vh}
+  .community img,.cta img.bg{height:460px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main">
+    <a class="wordmark" href="#">LUM<span>O</span>RA</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#companion">Companion</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a class="btn btn-glow" href="#get">Start free</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="bg" aria-hidden="false">
+      <img src="images/hero.webp" width="1536" height="1024" alt="A person standing on a misty green hilltop at sunrise as a luminous ribbon of light curls around them" fetchpriority="high">
+    </div>
+    <div class="wrap">
+      <p class="eyebrow">Your mental wellness companion</p>
+      <h1>Feel <em>lighter</em>, every day.</h1>
+      <p>Lumora is a gentle space to talk, reflect, and grow — an empathetic AI companion, mood insights, a private journal, and real human support, all in one calm place.</p>
+      <div class="actions">
+        <a class="btn btn-glow" href="#get">Start your journey</a>
+        <a class="ghost" href="#companion">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="companion">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Lumora AI</p>
+        <h2>A companion that <em>truly listens</em></h2>
+        <p>Talk or type, whenever thoughts get loud. Lumora's AI companion responds with warmth and patience — it remembers what matters to you, notices how you're doing, and never rushes you.</p>
+        <ul>
+          <li>Empathetic, judgement-free conversation</li>
+          <li>Gentle check-ins that match your rhythm</li>
+          <li>Grounding exercises when you need them</li>
+        </ul>
+      </div>
+      <div class="reveal glowbox">
+        <figure class="imgcard float">
+          <img src="images/ai-companion.webp" width="1400" height="933" loading="lazy" alt="A woman relaxing on a sofa chatting with the Lumora AI companion, soft green light ribbons flowing around her with mood and chat cards floating nearby">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="always">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Always available</p>
+        <h2>Here at 3am. <em>And every hour after.</em></h2>
+        <p>Hard nights don't keep office hours. Whenever you reach out — before a big day, after a bad one, or in the quiet middle of the night — Lumora answers softly, instantly.</p>
+        <span class="time">"3:07am is a perfectly good time to talk."</span>
+      </div>
+      <figure class="imgcard reveal glowbox">
+        <img src="images/always-available.webp" width="1400" height="763" loading="lazy" alt="A woman sitting on her bed at night in a dim calm bedroom, her face gently lit by her phone at 2:30am">
+      </figure>
+    </div>
+  </section>
+
+  <section class="mood">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Mood insights</p>
+        <h2>See your mind's <em>weather patterns</em></h2>
+        <p>Lumora quietly turns your check-ins into gentle insights — trends, triggers, and small wins — so you can understand yourself with kindness, not spreadsheets.</p>
+      </div>
+      <figure class="imgcard reveal">
+        <img src="images/mood-tracking.webp" width="1400" height="763" loading="lazy" alt="A woman at a wooden desk viewing a translucent wellness dashboard showing emotional balance trends, sleep quality, and stress levels">
+      </figure>
+      <div class="cards">
+        <div class="card reveal"><h3>Emotional balance</h3><p>A soft daily read on how you're really doing, built from your own words.</p></div>
+        <div class="card reveal"><h3>Sleep &amp; energy</h3><p>Spot how rest shapes your mood with weekly, judgement-free trends.</p></div>
+        <div class="card reveal"><h3>Small wins</h3><p>Lumora celebrates the quiet progress most apps never notice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="journal">
+    <div class="blob" style="width:420px;height:420px;top:-80px;right:-100px" aria-hidden="true"></div>
+    <div class="blob" style="width:300px;height:300px;bottom:-60px;left:-80px" aria-hidden="true"></div>
+    <div class="wrap">
+      <figure class="imgcard imgside reveal">
+        <img src="images/journaling.webp" width="1400" height="763" loading="lazy" alt="A man journaling on a tablet by a rainy evening window as luminous green butterflies rise from the page">
+      </figure>
+      <div class="textside reveal">
+        <p class="eyebrow">Digital journal</p>
+        <h2>Thoughts land <em>softer on paper</em></h2>
+        <p>A private, beautiful journal with gentle prompts when you're stuck and silence when you're not. Watch heavy days turn into something lighter, one entry at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split flip" id="support">
+    <div class="wrap">
+      <div class="reveal glowbox">
+        <figure class="imgcard">
+          <img src="images/human-connection.webp" width="1024" height="1024" loading="lazy" alt="A woman on a video call with a warm, smiling licensed therapist — 'Connected care. Always.'">
+        </figure>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Human support</p>
+        <h2>Real therapists, <em>one tap away</em></h2>
+        <p>Some moments need a person. When you're ready, Lumora connects you with licensed therapists for video sessions — with your consent, your AI companion can share context so you never have to start from zero.</p>
+        <ul>
+          <li>Licensed, vetted professionals</li>
+          <li>Video, voice, or chat sessions</li>
+          <li>Warm handover — only if you choose</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <div class="wrap">
+      <div class="reveal glass glowbox">
+        <figure class="imgcard">
+          <img src="images/privacy.webp" width="1400" height="933" loading="lazy" alt="A smartphone showing Lumora's privacy screen — end-to-end encryption, no data sharing, you're in control — inside a glass shield">
+        </figure>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Privacy &amp; security</p>
+        <h2>What you share here, <em>stays here</em></h2>
+        <p>Your inner world is not a product. Lumora is built so that even we can't read your conversations.</p>
+        <ul>
+          <li>End-to-end encryption on every conversation</li>
+          <li>No ads. No data sharing. Ever.</li>
+          <li>Export or erase everything, any time</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="healing">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Emotional healing</p>
+        <h2>Healing isn't erasing the cracks. <em>It's growing through them.</em></h2>
+        <p>Lumora's guided programs — for anxiety, grief, burnout, and self-worth — move at your pace, built with clinicians and grounded in evidence.</p>
+      </div>
+      <figure class="imgwrap reveal glowbox">
+        <img src="images/healing.webp" width="1200" height="654" loading="lazy" alt="A glass heart with visible cracks being slowly rejoined by glowing green vines and new leaves">
+      </figure>
+    </div>
+  </section>
+
+  <section class="community" id="community">
+    <img src="images/community.webp" width="1408" height="768" loading="lazy" alt="A diverse group of people walking together through a sunlit garden path, connected by a gentle thread of light">
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="content reveal">
+      <p class="eyebrow">Community</p>
+      <h2>You were never meant to <em>do this alone</em></h2>
+      <p>Join moderated circles of people walking the same path — anonymous if you like, always kind, never performative.</p>
+    </div>
+  </section>
+
+  <section class="app" id="get">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">The Lumora app</p>
+        <h2>Your pocket-sized <em>quiet place</em></h2>
+        <p>Mood check-ins, your journal, your companion, and your breathing space — beautifully together. Free to start, gentle forever.</p>
+        <div class="badges">
+          <a class="badge" href="#"><small>Download on the</small><strong>App Store</strong></a>
+          <a class="badge" href="#"><small>Get it on</small><strong>Google Play</strong></a>
+        </div>
+      </div>
+      <figure class="phone reveal glowbox">
+        <img src="images/app-showcase.webp" width="1400" height="933" loading="lazy" alt="The Lumora mobile app on a floating phone — mood overview chart, journal and breathing quick actions, and the AI companion saying 'I'm here to listen'">
+      </figure>
+    </div>
+  </section>
+
+  <section class="cta">
+    <img class="bg" src="images/cta.webp" width="1376" height="768" loading="lazy" alt="">
+    <div class="overlay" aria-hidden="true"></div>
+    <span class="particle" style="left:12%;bottom:0;width:5px;height:5px;animation-delay:0s" aria-hidden="true"></span>
+    <span class="particle" style="left:28%;bottom:0;width:4px;height:4px;animation-delay:2.5s" aria-hidden="true"></span>
+    <span class="particle" style="left:47%;bottom:0;width:6px;height:6px;animation-delay:5s" aria-hidden="true"></span>
+    <span class="particle" style="left:66%;bottom:0;width:4px;height:4px;animation-delay:7.5s" aria-hidden="true"></span>
+    <span class="particle" style="left:84%;bottom:0;width:5px;height:5px;animation-delay:4s" aria-hidden="true"></span>
+    <div class="content">
+      <p class="eyebrow">Begin tonight</p>
+      <h2>The path is already <em>lit</em>.</h2>
+      <p>Start free. No card, no pressure — just a little more light than yesterday.</p>
+      <a class="btn btn-glow" href="#">Start your journey</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="waves" aria-hidden="true"></div>
+  <a class="wordmark" href="#">LUM<span>O</span>RA</a>
+  <ul class="foot-links">
+    <li><a href="#companion">Companion</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="mailto:hello@lumora.example">hello@lumora.example</a></li>
+  </ul>
+  <p class="crisis">Lumora supports wellbeing but is not a crisis service. If you're in immediate danger, please contact your local emergency number or crisis line.</p>
+  <small>© 2026 Lumora — a WAYYSTAR Technologies concept</small>
+</footer>
+
+<script>
+const t=document.querySelector('.nav-toggle'),m=document.getElementById('menu');
+t.addEventListener('click',()=>{const o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.classList.remove('open');t.setAttribute('aria-expanded','false')}});
+
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// gentle hero parallax (ponytail: transform-only, no rAF loop needed at this scale)
+const heroImg=document.querySelector('.hero .bg img');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(heroImg&&!reduced){addEventListener('scroll',()=>{const y=scrollY;if(y<900)heroImg.style.translate=`0 ${y*.18}px`},{passive:true})}
+</script>
+</body>
+</html>
