@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js-motion");</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,24 +38,28 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="wrap">
-        <div class="hero-copy">
-          <h1 id="hero-heading">Lumora, your private mental wellness companion</h1>
-          <p class="hero-lead">Talk through hard days with an AI companion, log how sleep shapes your mood, keep a private journal, and book a licensed therapist when you want clinical care.</p>
-          <div class="hero-actions">
-            <a class="btn btn-lime" href="#demo">Try a sample check-in</a>
-            <a class="btn btn-outline" href="#early-access">Get early access</a>
-          </div>
-          <p class="hero-status">Concept preview. iOS and Android apps are in development.</p>
-        </div>
-
         <div class="hero-stage">
-          <figure class="stage-card stage-card-hero">
-            <img src="images/hero.webp" width="1400" height="933" alt="A person standing on a sunlit green hillside looking out over mist-filled valleys" fetchpriority="high">
-          </figure>
-          <figure class="stage-card stage-card-phone">
-            <img src="images/app-showcase.webp" width="1400" height="933" alt="Phone mockup showing the Lumora home screen with weekly mood chart, journal and breathing buttons, and voice chat prompt">
-            <figcaption class="stage-caption">Mobile app concept: weekly trend, quick journal, and voice input</figcaption>
-          </figure>
+          <img class="hero-bg" src="images/hero.webp" width="1400" height="933" alt="" fetchpriority="high">
+          <div class="hero-scrim" aria-hidden="true"></div>
+
+          <div class="hero-copy">
+            <h1 class="hero-anim" id="hero-heading">Lumora, your private mental wellness companion</h1>
+            <p class="hero-lead hero-anim hero-delay-1">Talk through hard days with an AI companion, log how sleep shapes your mood, keep a private journal, and book a licensed therapist when you want clinical care.</p>
+            <div class="hero-actions hero-anim hero-delay-2">
+              <a class="btn btn-lime" href="#demo">Try a sample check-in</a>
+              <a class="btn btn-glass" href="#early-access">Get early access</a>
+            </div>
+            <p class="hero-status hero-anim hero-delay-3">Concept preview. iOS and Android apps are in development.</p>
+          </div>
+
+          <div class="hero-dock hero-anim hero-delay-4" role="group" aria-label="Quick sample mood check-in">
+            <p class="hero-dock-label">Start with how today feels</p>
+            <div class="hero-dock-buttons">
+              <button class="hero-dock-btn" type="button" data-quick-mood="restless">Restless</button>
+              <button class="hero-dock-btn" type="button" data-quick-mood="drained">Drained</button>
+              <button class="hero-dock-btn" type="button" data-quick-mood="okay">Okay</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -63,7 +68,7 @@
       <div class="wrap">
         <div class="noise-card">
           <h2 id="noise-heading">Too many loud thoughts to carry alone</h2>
-          <ul class="noise-pills" aria-label="Common mental load moments">
+          <ul class="noise-pills" id="noise-pills" aria-label="Common mental load moments">
             <li class="noise-pill noise-pill-sky">Can't switch off after work</li>
             <li class="noise-pill">Awake again at 2am</li>
             <li class="noise-pill noise-pill-apricot">Same worry looping all week</li>
@@ -86,6 +91,26 @@
           <p>Replies and weekly figures use scripted browser data and stay off any server.</p>
         </div>
 
+        <div class="demo-showcase-strip">
+          <figure class="img-frame demo-showcase-media">
+            <img src="images/app-showcase.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Phone mockup showing the Lumora home screen with weekly mood chart, journal and breathing buttons, and voice chat prompt">
+          </figure>
+          <div class="demo-showcase-copy">
+            <h3>Mobile app concept</h3>
+            <p>Weekly mood tracking, quick journal entry, breathing reset, and voice input designed in one focused home screen.</p>
+            <dl class="showcase-facts">
+              <div>
+                <dt>Home overview</dt>
+                <dd>Weekly mood line and quick shortcuts</dd>
+              </div>
+              <div>
+                <dt>Voice input</dt>
+                <dd>Tap-to-talk check-in with transcript</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
         <div class="demo-window">
           <div class="window-bar">
             <span class="window-title">
@@ -105,7 +130,7 @@
                 <button class="mood-btn" type="button" data-mood="overwhelmed" aria-pressed="false">Overwhelmed</button>
               </div>
 
-              <div class="reply-box" aria-live="polite">
+              <div class="reply-box" id="reply-box" aria-live="polite">
                 <div class="reply-head">
                   <p class="reply-meta" id="demo-reply-meta">Scripted sample reply for Restless</p>
                   <button class="reply-reset" id="demo-reset-reply" type="button" hidden>Back to mood reply</button>
@@ -151,8 +176,8 @@
                 <g id="chart-grid"></g>
                 <line class="chart-active-guide" id="chart-active-guide" x1="0" y1="28" x2="0" y2="176" visibility="hidden"></line>
                 <path class="chart-mood-area" id="chart-mood-area" d=""></path>
-                <polyline class="chart-sleep-line" id="chart-sleep-line" points=""></polyline>
-                <polyline class="chart-mood-line" id="chart-mood-line" points=""></polyline>
+                <polyline class="chart-sleep-line" id="chart-sleep-line" pathLength="1" points=""></polyline>
+                <polyline class="chart-mood-line" id="chart-mood-line" pathLength="1" points=""></polyline>
                 <g id="chart-points"></g>
                 <g id="chart-labels"></g>
                 <g id="chart-targets"></g>
@@ -241,8 +266,8 @@
 
         <div class="highlight-stage">
           <div class="highlight-panel" id="panel-companion" role="tabpanel" aria-labelledby="tab-companion">
-            <figure class="highlight-media">
-              <img src="images/ai-companion.webp" width="1400" height="933" loading="lazy" alt="A woman sitting on a sofa reading and replying to the Lumora companion app on her phone">
+            <figure class="img-frame highlight-media">
+              <img class="img-companion" src="images/ai-companion.webp" width="1400" height="933" loading="lazy" decoding="async" alt="A woman sitting on a sofa reading and replying to the Lumora companion app on her phone">
             </figure>
             <div class="highlight-copy">
               <h3>Talk or type when thoughts get loud</h3>
@@ -261,8 +286,8 @@
           </div>
 
           <div class="highlight-panel" id="panel-night" role="tabpanel" aria-labelledby="tab-night" hidden>
-            <figure class="highlight-media">
-              <img src="images/always-available.webp" width="1400" height="763" loading="lazy" alt="A woman sitting on her bed late at night using her phone in a dim bedroom">
+            <figure class="img-frame highlight-media">
+              <img class="img-night" src="images/always-available.webp" width="1400" height="763" loading="lazy" decoding="async" alt="A woman sitting on her bed late at night using her phone in a dim bedroom">
             </figure>
             <div class="highlight-copy">
               <h3>Support after midnight, without waiting for morning</h3>
@@ -281,8 +306,8 @@
           </div>
 
           <div class="highlight-panel" id="panel-patterns" role="tabpanel" aria-labelledby="tab-patterns" hidden>
-            <figure class="highlight-media">
-              <img src="images/mood-tracking.webp" width="1400" height="763" loading="lazy" alt="A woman at a wooden desk reviewing a wellness dashboard with weekly emotional balance, sleep quality, and stress charts">
+            <figure class="img-frame highlight-media">
+              <img class="img-mood" src="images/mood-tracking.webp" width="1400" height="763" loading="lazy" decoding="async" alt="A woman at a wooden desk reviewing a wellness dashboard with weekly emotional balance, sleep quality, and stress charts">
             </figure>
             <div class="highlight-copy">
               <h3>Weekly mood and sleep patterns you can read</h3>
@@ -301,8 +326,8 @@
           </div>
 
           <div class="highlight-panel" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" hidden>
-            <figure class="highlight-media">
-              <img src="images/journaling.webp" width="1400" height="763" loading="lazy" alt="A man writing journal entries on a tablet with a stylus beside a rainy window">
+            <figure class="img-frame highlight-media">
+              <img class="img-journal" src="images/journaling.webp" width="1400" height="763" loading="lazy" decoding="async" alt="A man writing journal entries on a tablet with a stylus beside a rainy window">
             </figure>
             <div class="highlight-copy">
               <h3>A private journal built for rough weeks</h3>
@@ -321,8 +346,8 @@
           </div>
 
           <div class="highlight-panel" id="panel-therapists" role="tabpanel" aria-labelledby="tab-therapists" hidden>
-            <figure class="highlight-media highlight-media-therapist">
-              <img src="images/human-connection.webp" width="1024" height="1024" loading="lazy" alt="A woman holding a smartphone during a video session with a smiling licensed therapist">
+            <figure class="img-frame highlight-media highlight-media-therapist">
+              <img src="images/human-connection.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A woman holding a smartphone during a video session with a smiling licensed therapist">
             </figure>
             <div class="highlight-copy">
               <h3>Licensed therapists when you want a person</h3>
@@ -341,8 +366,8 @@
           </div>
 
           <div class="highlight-panel" id="panel-privacy" role="tabpanel" aria-labelledby="tab-privacy" hidden>
-            <figure class="highlight-media">
-              <img src="images/privacy.webp" width="1400" height="933" loading="lazy" alt="A smartphone behind a clear glass shield displaying encryption and data control toggles">
+            <figure class="img-frame highlight-media">
+              <img class="img-privacy" src="images/privacy.webp" width="1400" height="933" loading="lazy" decoding="async" alt="A smartphone behind a clear glass shield displaying encryption and data control toggles">
             </figure>
             <div class="highlight-copy">
               <h3>Your conversations stay yours</h3>
@@ -372,7 +397,9 @@
 
         <div class="programs-grid">
           <figure class="programs-photo">
-            <img src="images/healing.webp" width="1200" height="654" loading="lazy" alt="A glass heart shape laced with green vines and small leaves">
+            <div class="img-frame">
+              <img src="images/healing.webp" width="1200" height="654" loading="lazy" decoding="async" alt="A glass heart shape laced with green vines and small leaves">
+            </div>
           </figure>
 
           <div class="folders-stack">
@@ -517,8 +544,8 @@
 
     <section class="section" id="community" aria-labelledby="community-heading">
       <div class="wrap">
-        <div class="community-card">
-          <img src="images/community.webp" width="1408" height="768" loading="lazy" alt="A group of adults walking together along a garden path">
+        <div class="community-card" id="community-card">
+          <img id="community-bg" src="images/community.webp" width="1408" height="768" loading="lazy" decoding="async" alt="A group of adults walking together along a garden path">
           <div class="community-scrim" aria-hidden="true"></div>
           <div class="community-copy">
             <h2 id="community-heading">Moderated groups for shared situations</h2>
@@ -575,6 +602,7 @@
             <p>Pick your preferred platform and test the waitlist preview. Saved entries stay in this browser only, or email hello@lumora.example directly.</p>
 
             <div class="platform-toggle" role="group" aria-label="Preferred platform">
+              <span class="platform-thumb" aria-hidden="true"></span>
               <button class="platform-btn" type="button" data-platform="ios" aria-pressed="true">iOS</button>
               <button class="platform-btn" type="button" data-platform="android" aria-pressed="false">Android</button>
             </div>
@@ -591,8 +619,8 @@
             </form>
           </div>
 
-          <figure class="access-photo">
-            <img src="images/cta.webp" width="1376" height="768" loading="lazy" alt="A winding hillside trail beneath soft evening green light in the sky">
+          <figure class="img-frame access-photo">
+            <img src="images/cta.webp" width="1376" height="768" loading="lazy" decoding="async" alt="A winding hillside trail beneath soft evening green light in the sky">
           </figure>
         </div>
       </div>
@@ -689,7 +717,7 @@
     <section class="outro-section" aria-label="Closing statement">
       <div class="wrap">
         <h2 class="sr-only">Private support, on your terms</h2>
-        <div class="outro-wave" aria-hidden="true">
+        <div class="outro-wave" id="outro-wave" aria-hidden="true" style="--wave-progress: 0;">
           <span>Private</span>
           <span class="wave-up-sm">support,</span>
           <span class="wave-up-lg">on</span>
@@ -727,13 +755,109 @@
       const siteHeader = document.querySelector(".site-header");
       const navToggle = document.querySelector(".nav-toggle");
       const navMenu = document.getElementById("main-menu");
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      function syncHeaderElevation() {
-        siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+      // Progressive fade-in for lazy images that are not yet decoded in cache.
+      document.querySelectorAll("img[loading='lazy']").forEach(function (img) {
+        if (!img.complete) {
+          img.classList.add("is-lazy-pending");
+          function revealImage() {
+            img.classList.remove("is-lazy-pending");
+          }
+          img.addEventListener("load", revealImage, { once: true });
+          img.addEventListener("error", revealImage, { once: true });
+        }
+      });
+
+      // Single rAF scroll loop driving header elevation, bounded parallax, and outro wave.
+      const heroStage = document.querySelector(".hero-stage");
+      const heroBg = document.querySelector(".hero-bg");
+      const communityCard = document.getElementById("community-card");
+      const communityBg = document.getElementById("community-bg");
+      const outroWave = document.getElementById("outro-wave");
+      let scrollQueued = false;
+
+      function updateScrollFrames() {
+        scrollQueued = false;
+        const y = window.scrollY;
+        const isReduced = reducedMotionQuery.matches;
+
+        // Read phase first to avoid layout thrash.
+        const heroHeight = heroStage ? Math.max(1, heroStage.offsetHeight) : 1;
+        const vh = window.innerHeight || 1;
+        const communityRect = communityCard ? communityCard.getBoundingClientRect() : null;
+        const waveRect = outroWave ? outroWave.getBoundingClientRect() : null;
+
+        // Write phase.
+        siteHeader.classList.toggle("is-scrolled", y > 12);
+
+        if (heroBg) {
+          if (isReduced) {
+            heroBg.style.setProperty("--hero-y", "0px");
+          } else {
+            const heroProgress = Math.min(1, Math.max(0, y / heroHeight));
+            heroBg.style.setProperty("--hero-y", (heroProgress * 44).toFixed(1) + "px");
+          }
+        }
+
+        if (communityBg && communityRect) {
+          if (isReduced) {
+            communityBg.style.setProperty("--community-y", "0px");
+          } else {
+            const span = vh + communityRect.height;
+            const raw = (vh - communityRect.top) / Math.max(1, span);
+            const clamped = Math.min(1, Math.max(0, raw));
+            const offset = (clamped - 0.5) * 44;
+            communityBg.style.setProperty("--community-y", offset.toFixed(1) + "px");
+          }
+        }
+
+        if (outroWave && waveRect) {
+          if (isReduced) {
+            outroWave.style.setProperty("--wave-progress", "0");
+          } else {
+            const waveRaw = (vh - waveRect.top) / (vh * 0.72);
+            const waveClamped = Math.min(1, Math.max(0, waveRaw));
+            outroWave.style.setProperty("--wave-progress", waveClamped.toFixed(3));
+          }
+        }
       }
 
-      window.addEventListener("scroll", syncHeaderElevation, { passive: true });
-      syncHeaderElevation();
+      function scheduleScrollFrame() {
+        if (!scrollQueued) {
+          scrollQueued = true;
+          requestAnimationFrame(updateScrollFrames);
+        }
+      }
+
+      window.addEventListener("scroll", scheduleScrollFrame, { passive: true });
+      window.addEventListener("resize", scheduleScrollFrame);
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener("change", updateScrollFrames);
+      }
+      updateScrollFrames();
+
+      // One-shot stagger reveal for #noise thought pills.
+      const noisePills = document.getElementById("noise-pills");
+      if (noisePills) {
+        const pills = Array.from(noisePills.querySelectorAll(".noise-pill"));
+        pills.forEach(function (pill, index) {
+          pill.style.setProperty("--pill-delay", (index * 35) + "ms");
+        });
+        if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) {
+          noisePills.classList.add("is-visible");
+        } else {
+          const pillsObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                noisePills.classList.add("is-visible");
+                pillsObserver.disconnect();
+              }
+            });
+          }, { threshold: 0.2 });
+          pillsObserver.observe(noisePills);
+        }
+      }
 
       function setMenuOpen(isOpen, restoreFocus) {
         navMenu.classList.toggle("open", isOpen);
@@ -852,7 +976,13 @@
           }
         });
         highlightPanels.forEach(function (panel, i) {
-          panel.hidden = i !== currentHighlight;
+          const isCurrent = i === currentHighlight;
+          panel.hidden = !isCurrent;
+          panel.classList.remove("is-entering");
+          if (isCurrent) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+          }
         });
         highlightCounter.textContent = (currentHighlight + 1) + " / " + total;
       }
@@ -953,6 +1083,7 @@
 
       const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
       const moodButtons = Array.from(document.querySelectorAll(".mood-btn"));
+      const replyBox = document.getElementById("reply-box");
       const replyMeta = document.getElementById("demo-reply-meta");
       const replyReset = document.getElementById("demo-reset-reply");
       const userEcho = document.getElementById("demo-user-echo");
@@ -972,6 +1103,12 @@
 
       let activeMoodKey = "restless";
       const svgNS = "http://www.w3.org/2000/svg";
+
+      function pulseReplySwap() {
+        replyBox.classList.remove("is-swapping");
+        void replyBox.offsetWidth;
+        replyBox.classList.add("is-swapping");
+      }
 
       function makeSvgEl(tag, attrs, text) {
         const el = document.createElementNS(svgNS, tag);
@@ -1003,7 +1140,7 @@
         });
       }
 
-      function renderChart(stateKey) {
+      function renderChart(stateKey, animateDraw) {
         const state = moodStates[stateKey];
         const left = 36;
         const right = 472;
@@ -1062,6 +1199,18 @@
         chartMoodArea.setAttribute("d", areaPath);
         chartMoodLine.setAttribute("points", moodLinePoints);
         chartSleepLine.setAttribute("points", sleepLinePoints);
+
+        if (animateDraw) {
+          chartMoodLine.classList.remove("is-drawing");
+          chartSleepLine.classList.remove("is-fading");
+          chartMoodArea.classList.remove("is-fading");
+          chartPoints.classList.remove("is-fading");
+          void chartMoodLine.getBoundingClientRect();
+          chartMoodLine.classList.add("is-drawing");
+          chartSleepLine.classList.add("is-fading");
+          chartMoodArea.classList.add("is-fading");
+          chartPoints.classList.add("is-fading");
+        }
 
         days.forEach(function (day, i) {
           const x = left + i * stepX;
@@ -1173,12 +1322,13 @@
       const demoNote = document.getElementById("demo-note");
       const demoCharCount = document.getElementById("demo-char-count");
       const demoMessage = document.getElementById("demo-form-message");
+      const demoSection = document.getElementById("demo");
 
       function updateCharCount() {
         demoCharCount.textContent = demoNote.value.length + "/160";
       }
 
-      function selectMood(stateKey) {
+      function selectMood(stateKey, animate) {
         const state = moodStates[stateKey];
         activeMoodKey = stateKey;
         moodButtons.forEach(function (btn) {
@@ -1190,12 +1340,32 @@
         userEcho.textContent = "";
         replyText.textContent = state.reply;
         replyPrompt.textContent = state.prompt;
-        renderChart(stateKey);
+        if (animate) {
+          pulseReplySwap();
+        }
+        renderChart(stateKey, animate);
       }
+
+      // Hero quick check-in dock activates the mood and scrolls to #demo.
+      document.querySelectorAll("[data-quick-mood]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const mood = btn.dataset.quickMood;
+          selectMood(mood, true);
+          demoMessage.textContent = "";
+          demoMessage.classList.remove("is-error");
+          demoNote.removeAttribute("aria-invalid");
+          if (demoSection) {
+            demoSection.scrollIntoView({
+              behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+              block: "start"
+            });
+          }
+        });
+      });
 
       moodButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          selectMood(btn.dataset.mood);
+          selectMood(btn.dataset.mood, true);
           demoMessage.textContent = "";
           demoMessage.classList.remove("is-error");
           demoNote.removeAttribute("aria-invalid");
@@ -1203,7 +1373,7 @@
       });
 
       replyReset.addEventListener("click", function () {
-        selectMood(activeMoodKey);
+        selectMood(activeMoodKey, true);
         demoMessage.textContent = "";
         demoMessage.classList.remove("is-error");
         demoNote.removeAttribute("aria-invalid");
@@ -1252,6 +1422,7 @@
           replyPrompt.textContent = "Try mentioning sleep, work, anxiety, or speaking with a therapist.";
           demoMessage.textContent = "Demo runs locally with scripted replies only.";
         }
+        pulseReplySwap();
       }
 
       demoForm.addEventListener("submit", function (event) {
@@ -1268,7 +1439,7 @@
       });
 
       updateCharCount();
-      selectMood("restless");
+      selectMood("restless", false);
 
       const STORAGE_KEY = "lumora_preview_email";
       const PLATFORM_KEY = "lumora_preview_platform";
