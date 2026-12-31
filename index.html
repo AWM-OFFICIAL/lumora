@@ -22,7 +22,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <nav class="nav-pill" aria-label="Main navigation">
+    <nav class="nav-pill" id="nav-pill" aria-label="Main navigation">
       <a class="wordmark" href="#top"><span class="wordmark-dot" aria-hidden="true"></span>Lumora</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
       <ul class="nav-links" id="main-menu">
@@ -30,7 +30,27 @@
         <li><a href="#highlights">Highlights</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a class="btn btn-ink" href="#early-access">Get early access</a></li>
+        <li>
+          <a class="loop-btn loop-btn-sm" href="#early-access">
+            <span class="loop-btn-circle" aria-hidden="true">
+              <span class="loop-wipe loop-wipe-1"></span>
+              <span class="loop-wipe loop-wipe-2"></span>
+              <span class="loop-wipe loop-wipe-3"></span>
+              <span class="loop-wipe loop-wipe-4"></span>
+              <span class="loop-btn-arrows">
+                <svg class="loop-arrow loop-arrow-in" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                <svg class="loop-arrow loop-arrow-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+              </span>
+            </span>
+            <span class="loop-btn-pill">
+              <span class="loop-wipe loop-wipe-1" aria-hidden="true"></span>
+              <span class="loop-wipe loop-wipe-2" aria-hidden="true"></span>
+              <span class="loop-wipe loop-wipe-3" aria-hidden="true"></span>
+              <span class="loop-wipe loop-wipe-4" aria-hidden="true"></span>
+              <span class="loop-btn-label">Get early access</span>
+            </span>
+          </a>
+        </li>
       </ul>
     </nav>
   </header>
@@ -38,27 +58,91 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="wrap">
-        <div class="hero-stage">
-          <img class="hero-bg" src="images/hero.webp" width="1400" height="933" alt="" fetchpriority="high">
-          <div class="hero-scrim" aria-hidden="true"></div>
-
-          <div class="hero-copy">
-            <h1 class="hero-anim" id="hero-heading">Lumora, your private mental wellness companion</h1>
-            <p class="hero-lead hero-anim hero-delay-1">Talk through hard days with an AI companion, log how sleep shapes your mood, keep a private journal, and book a licensed therapist when you want clinical care.</p>
-            <div class="hero-actions hero-anim hero-delay-2">
-              <a class="btn btn-lime" href="#demo">Try a sample check-in</a>
-              <a class="btn btn-glass" href="#early-access">Get early access</a>
-            </div>
-            <p class="hero-status hero-anim hero-delay-3">Concept preview. iOS and Android apps are in development.</p>
+        <div class="hero-top">
+          <div class="hero-display-col">
+            <h1 class="sr-only" id="hero-heading">Lumora, the all-in-one private mental wellness companion</h1>
+            <p class="hero-display hero-anim" aria-hidden="true">
+              <span class="hero-display-line">One app for</span>
+              <span class="hero-display-line hero-display-second">
+                <span>your</span>
+                <span class="hero-rotator" id="hero-rotator">
+                  <span class="hero-word is-active" data-word="check-ins">check-ins</span>
+                </span>
+              </span>
+            </p>
           </div>
 
-          <div class="hero-dock hero-anim hero-delay-4" role="group" aria-label="Quick sample mood check-in">
-            <p class="hero-dock-label">Start with how today feels</p>
-            <div class="hero-dock-buttons">
+          <div class="hero-aside hero-anim hero-delay-1">
+            <p class="hero-lead">Private AI check-ins, daily mood and sleep logs, a searchable journal, and licensed therapists in one private space.</p>
+            <div class="hero-cta-row">
+              <a class="loop-btn" href="#demo">
+                <span class="loop-btn-circle" aria-hidden="true">
+                  <span class="loop-wipe loop-wipe-1"></span>
+                  <span class="loop-wipe loop-wipe-2"></span>
+                  <span class="loop-wipe loop-wipe-3"></span>
+                  <span class="loop-wipe loop-wipe-4"></span>
+                  <span class="loop-btn-arrows">
+                    <svg class="loop-arrow loop-arrow-in" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                    <svg class="loop-arrow loop-arrow-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                  </span>
+                </span>
+                <span class="loop-btn-pill">
+                  <span class="loop-wipe loop-wipe-1" aria-hidden="true"></span>
+                  <span class="loop-wipe loop-wipe-2" aria-hidden="true"></span>
+                  <span class="loop-wipe loop-wipe-3" aria-hidden="true"></span>
+                  <span class="loop-wipe loop-wipe-4" aria-hidden="true"></span>
+                  <span class="loop-btn-label">Try a check-in</span>
+                </span>
+              </a>
+              <a class="btn btn-ghost" href="#early-access">Get early access</a>
+            </div>
+            <p class="hero-meta-note">Concept preview. iOS and Android apps are in development.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-hairline" aria-hidden="true"></div>
+
+      <div class="hero-matrix-section hero-anim hero-delay-2">
+        <div class="wrap">
+          <div class="hero-matrix-wrap">
+            <span class="reg-dot reg-dot-tl" aria-hidden="true"></span>
+            <span class="reg-dot reg-dot-tr" aria-hidden="true"></span>
+            <span class="reg-dot reg-dot-bl" aria-hidden="true"></span>
+            <span class="reg-dot reg-dot-br" aria-hidden="true"></span>
+
+            <div class="hero-el-clip" aria-hidden="true">
+              <div class="hero-el" id="hero-matrix"></div>
+            </div>
+
+            <div class="hero-cats-bar" role="group" aria-label="Explore hero formations">
+              <button class="hero-cat-btn" type="button" data-formation="checkins" aria-pressed="true">
+                <span>Check-ins</span>
+                <span class="hero-cat-index mono">01</span>
+              </button>
+              <button class="hero-cat-btn" type="button" data-formation="mood" aria-pressed="false">
+                <span>Mood &amp; sleep</span>
+                <span class="hero-cat-index mono">02</span>
+              </button>
+              <button class="hero-cat-btn" type="button" data-formation="journal" aria-pressed="false">
+                <span>Journal</span>
+                <span class="hero-cat-index mono">03</span>
+              </button>
+              <button class="hero-cat-btn" type="button" data-formation="therapists" aria-pressed="false">
+                <span>Therapists</span>
+                <span class="hero-cat-index mono">04</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-quick-bar hero-anim hero-delay-3" role="group" aria-label="Quick sample mood check-in">
+            <div class="hero-quick-group">
+              <span class="hero-quick-label">Jump straight to a sample mood:</span>
               <button class="hero-dock-btn" type="button" data-quick-mood="restless">Restless</button>
               <button class="hero-dock-btn" type="button" data-quick-mood="drained">Drained</button>
               <button class="hero-dock-btn" type="button" data-quick-mood="okay">Okay</button>
             </div>
+            <span class="hero-meta-note mono">4 formations / interactive grid</span>
           </div>
         </div>
       </div>
@@ -66,20 +150,24 @@
 
     <section class="noise-section" id="noise" aria-labelledby="noise-heading">
       <div class="wrap">
-        <div class="noise-card">
-          <h2 id="noise-heading">Too many loud thoughts to carry alone</h2>
-          <ul class="noise-pills" id="noise-pills" aria-label="Common mental load moments">
-            <li class="noise-pill noise-pill-sky">Can't switch off after work</li>
-            <li class="noise-pill">Awake again at 2am</li>
-            <li class="noise-pill noise-pill-apricot">Same worry looping all week</li>
-            <li class="noise-pill noise-pill-coral">No energy to explain from scratch</li>
-            <li class="noise-pill">Blank journal page</li>
-            <li class="noise-pill noise-pill-sage">Weeks until a therapist slot</li>
-            <li class="noise-pill noise-pill-lime">Is poor sleep driving this dip</li>
-            <li class="noise-pill">Hard to spot patterns</li>
-            <li class="noise-pill noise-pill-sky">Five minutes to reset</li>
-          </ul>
-          <p class="noise-foot">Lumora keeps check-ins, notes, sleep logs, and therapist booking connected inside one private space.</p>
+        <div class="distraction-frame" id="distraction-frame" style="--noise-scale: 0.94; --noise-radius: 24px; --noise-spread: 0;">
+          <img class="distraction-bg" src="images/hero.webp" width="1400" height="933" alt="" fetchpriority="high">
+          <div class="distraction-scrim" aria-hidden="true"></div>
+          <div class="distraction-content">
+            <h2 id="noise-heading">Too many loud thoughts to carry alone</h2>
+            <ul class="noise-pills" id="noise-pills" aria-label="Common mental load moments">
+              <li class="noise-pill noise-pill-sky" style="--dx: -1.1; --dy: -0.6;">Can't switch off after work</li>
+              <li class="noise-pill" style="--dx: -0.3; --dy: -0.9;">Awake again at 2am</li>
+              <li class="noise-pill noise-pill-apricot" style="--dx: 0.9; --dy: -0.7;">Same worry looping all week</li>
+              <li class="noise-pill noise-pill-coral" style="--dx: -1.2; --dy: 0.1;">No energy to explain from scratch</li>
+              <li class="noise-pill" style="--dx: 0.1; --dy: 0.2;">Blank journal page</li>
+              <li class="noise-pill noise-pill-sage" style="--dx: 1.2; --dy: 0.1;">Weeks until a therapist slot</li>
+              <li class="noise-pill noise-pill-lime" style="--dx: -0.9; --dy: 0.8;">Is poor sleep driving this dip</li>
+              <li class="noise-pill" style="--dx: 0.2; --dy: 0.9;">Hard to spot patterns</li>
+              <li class="noise-pill noise-pill-sky" style="--dx: 1.0; --dy: 0.7;">Five minutes to reset</li>
+            </ul>
+            <p class="noise-foot">Lumora keeps check-ins, notes, sleep logs, and therapist booking connected inside one private space.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -111,78 +199,80 @@
           </div>
         </div>
 
-        <div class="demo-window">
-          <div class="window-bar">
-            <span class="window-title">
-              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              Lumora preview
-            </span>
-            <span class="window-tag mono">Scripted browser data</span>
-          </div>
-
-          <div class="window-body">
-            <div class="demo-pane demo-pane-left">
-              <span class="field-label" id="mood-group-label">Sample mood state</span>
-              <div class="mood-group" role="group" aria-labelledby="mood-group-label">
-                <button class="mood-btn" type="button" data-mood="restless" aria-pressed="true">Restless</button>
-                <button class="mood-btn" type="button" data-mood="drained" aria-pressed="false">Drained</button>
-                <button class="mood-btn" type="button" data-mood="okay" aria-pressed="false">Okay</button>
-                <button class="mood-btn" type="button" data-mood="overwhelmed" aria-pressed="false">Overwhelmed</button>
-              </div>
-
-              <div class="reply-box" id="reply-box" aria-live="polite">
-                <div class="reply-head">
-                  <p class="reply-meta" id="demo-reply-meta">Scripted sample reply for Restless</p>
-                  <button class="reply-reset" id="demo-reset-reply" type="button" hidden>Back to mood reply</button>
-                </div>
-                <p class="reply-echo" id="demo-user-echo" hidden></p>
-                <p class="reply-text" id="demo-reply-text">When your head keeps circling, writing down the loudest single task can take some pressure off. Pick one thing that can wait until tomorrow and leave it out of tonight.</p>
-                <p class="reply-prompt" id="demo-reply-prompt">Follow-up: did anything specific kick this off today, or has it built up over the week?</p>
-              </div>
-
-              <form class="demo-form" id="demo-form" novalidate>
-                <div class="label-row">
-                  <label class="field-label" for="demo-note">Test a sample prompt</label>
-                  <span class="char-count mono" id="demo-char-count" aria-live="off">0/160</span>
-                </div>
-                <div class="input-row">
-                  <input class="text-input" id="demo-note" name="note" type="text" maxlength="160" aria-describedby="demo-form-message" placeholder="Example: Can't switch off after work">
-                  <button class="btn btn-ink" type="submit">Preview reply</button>
-                </div>
-                <div class="chip-row">
-                  <span>Try:</span>
-                  <button class="prompt-chip" type="button" data-prompt="Can't switch off after work">Can't switch off after work</button>
-                  <button class="prompt-chip" type="button" data-prompt="Slept five hours again">Slept five hours again</button>
-                  <button class="prompt-chip" type="button" data-prompt="Thoughts won't stop racing">Thoughts won't stop racing</button>
-                  <button class="prompt-chip" type="button" data-prompt="Thinking about a therapist">Thinking about a therapist</button>
-                </div>
-                <p class="form-message" id="demo-form-message" aria-live="polite"></p>
-              </form>
+        <div class="demo-perspective">
+          <div class="demo-window" id="demo-window" style="--demo-tilt: 0deg; --demo-scale: 1;">
+            <div class="window-bar">
+              <span class="window-title">
+                <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                Lumora preview
+              </span>
+              <span class="window-tag mono">Scripted browser data</span>
             </div>
 
-            <div class="demo-pane">
-              <div class="chart-header">
-                <span class="chart-title">Weekly mood and sleep trend</span>
-                <span class="chart-summary mono" id="chart-summary">Sample average: mood 5.6/10, sleep 6.6h</span>
+            <div class="window-body">
+              <div class="demo-pane demo-pane-left">
+                <span class="field-label" id="mood-group-label">Sample mood state</span>
+                <div class="mood-group" role="group" aria-labelledby="mood-group-label">
+                  <button class="mood-btn" type="button" data-mood="restless" aria-pressed="true">Restless</button>
+                  <button class="mood-btn" type="button" data-mood="drained" aria-pressed="false">Drained</button>
+                  <button class="mood-btn" type="button" data-mood="okay" aria-pressed="false">Okay</button>
+                  <button class="mood-btn" type="button" data-mood="overwhelmed" aria-pressed="false">Overwhelmed</button>
+                </div>
+
+                <div class="reply-box" id="reply-box" aria-live="polite">
+                  <div class="reply-head">
+                    <p class="reply-meta" id="demo-reply-meta">Scripted sample reply for Restless</p>
+                    <button class="reply-reset" id="demo-reset-reply" type="button" hidden>Back to mood reply</button>
+                  </div>
+                  <p class="reply-echo" id="demo-user-echo" hidden></p>
+                  <p class="reply-text" id="demo-reply-text">When your head keeps circling, writing down the loudest single task can take some pressure off. Pick one thing that can wait until tomorrow and leave it out of tonight.</p>
+                  <p class="reply-prompt" id="demo-reply-prompt">Follow-up: did anything specific kick this off today, or has it built up over the week?</p>
+                </div>
+
+                <form class="demo-form" id="demo-form" novalidate>
+                  <div class="label-row">
+                    <label class="field-label" for="demo-note">Test a sample prompt</label>
+                    <span class="char-count mono" id="demo-char-count" aria-live="off">0/160</span>
+                  </div>
+                  <div class="input-row">
+                    <input class="text-input" id="demo-note" name="note" type="text" maxlength="160" aria-describedby="demo-form-message" placeholder="Example: Can't switch off after work">
+                    <button class="btn btn-ink" type="submit">Preview reply</button>
+                  </div>
+                  <div class="chip-row">
+                    <span>Try:</span>
+                    <button class="prompt-chip" type="button" data-prompt="Can't switch off after work">Can't switch off after work</button>
+                    <button class="prompt-chip" type="button" data-prompt="Slept five hours again">Slept five hours again</button>
+                    <button class="prompt-chip" type="button" data-prompt="Thoughts won't stop racing">Thoughts won't stop racing</button>
+                    <button class="prompt-chip" type="button" data-prompt="Thinking about a therapist">Thinking about a therapist</button>
+                  </div>
+                  <p class="form-message" id="demo-form-message" aria-live="polite"></p>
+                </form>
               </div>
-              <p class="chart-day-readout mono" id="chart-day-readout" aria-live="polite">Thu: mood 4/10, sleep 5.4h</p>
-              <svg class="trend-svg" id="trend-chart" viewBox="0 0 560 210" role="group" aria-label="Sample seven-day mood and sleep trend for Restless state">
-                <defs>
-                  <linearGradient id="moodAreaFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" style="stop-color: var(--forest); stop-opacity: 0.22;"></stop>
-                    <stop offset="100%" style="stop-color: var(--forest); stop-opacity: 0;"></stop>
-                  </linearGradient>
-                </defs>
-                <g id="chart-grid"></g>
-                <line class="chart-active-guide" id="chart-active-guide" x1="0" y1="28" x2="0" y2="176" visibility="hidden"></line>
-                <path class="chart-mood-area" id="chart-mood-area" d=""></path>
-                <polyline class="chart-sleep-line" id="chart-sleep-line" pathLength="1" points=""></polyline>
-                <polyline class="chart-mood-line" id="chart-mood-line" pathLength="1" points=""></polyline>
-                <g id="chart-points"></g>
-                <g id="chart-labels"></g>
-                <g id="chart-targets"></g>
-              </svg>
-              <p class="chart-caption">Sample 7-day figures. Solid line: mood (1 to 10). Dashed line: hours slept. Select any day to read exact values.</p>
+
+              <div class="demo-pane">
+                <div class="chart-header">
+                  <span class="chart-title">Weekly mood and sleep trend</span>
+                  <span class="chart-summary mono" id="chart-summary">Sample average: mood 5.6/10, sleep 6.6h</span>
+                </div>
+                <p class="chart-day-readout mono" id="chart-day-readout" aria-live="polite">Thu: mood 4/10, sleep 5.4h</p>
+                <svg class="trend-svg" id="trend-chart" viewBox="0 0 560 210" role="group" aria-label="Sample seven-day mood and sleep trend for Restless state">
+                  <defs>
+                    <linearGradient id="moodAreaFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" style="stop-color: var(--forest); stop-opacity: 0.22;"></stop>
+                      <stop offset="100%" style="stop-color: var(--forest); stop-opacity: 0;"></stop>
+                    </linearGradient>
+                  </defs>
+                  <g id="chart-grid"></g>
+                  <line class="chart-active-guide" id="chart-active-guide" x1="0" y1="28" x2="0" y2="176" visibility="hidden"></line>
+                  <path class="chart-mood-area" id="chart-mood-area" d=""></path>
+                  <polyline class="chart-sleep-line" id="chart-sleep-line" pathLength="1" points=""></polyline>
+                  <polyline class="chart-mood-line" id="chart-mood-line" pathLength="1" points=""></polyline>
+                  <g id="chart-points"></g>
+                  <g id="chart-labels"></g>
+                  <g id="chart-targets"></g>
+                </svg>
+                <p class="chart-caption">Sample 7-day figures. Solid line: mood (1 to 10). Dashed line: hours slept. Select any day to read exact values.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -197,37 +287,60 @@
           <p>When notes sit in one tool, sleep data in another, and therapy intake in email, spotting patterns takes extra energy on bad weeks.</p>
         </div>
 
-        <div class="stack-grid">
-          <div class="stack-card">
-            <span class="stack-tag stack-tag-sky">Notes app</span>
-            <h3>Phone notes</h3>
-            <p>Unsearchable fragments mixed with shopping lists and reminders.</p>
+        <div class="blueprint-grid">
+          <span class="reg-dot reg-dot-tl" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-tr" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-bl" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-br" aria-hidden="true"></span>
+
+          <div class="stack-cards">
+            <div class="stack-card">
+              <span class="stack-tag stack-tag-sky">Notes app</span>
+              <h3>Phone notes</h3>
+              <p>Unsearchable fragments mixed with shopping lists and reminders.</p>
+            </div>
+            <div class="stack-card">
+              <span class="stack-tag stack-tag-sage">Sleep log</span>
+              <h3>Sleep tracker</h3>
+              <p>Hours recorded on a chart with no context for stress or workload.</p>
+            </div>
+            <div class="stack-card">
+              <span class="stack-tag stack-tag-apricot">Timers</span>
+              <h3>Meditation timer</h3>
+              <p>Audio tracks separated from the moment a panic spike hits.</p>
+            </div>
+            <div class="stack-card">
+              <span class="stack-tag stack-tag-coral">Chatbots</span>
+              <h3>Generic chatbots</h3>
+              <p>Conversations that forget prior context or train external ad models.</p>
+            </div>
+            <div class="stack-card">
+              <span class="stack-tag">Intake</span>
+              <h3>Clinic intake forms</h3>
+              <p>Repeating the same backstory before every new therapy session.</p>
+            </div>
           </div>
-          <div class="stack-card">
-            <span class="stack-tag stack-tag-sage">Sleep log</span>
-            <h3>Sleep tracker</h3>
-            <p>Hours recorded on a chart with no context for stress or workload.</p>
+
+          <div class="orbital-hub">
+            <svg class="orbit-ring-svg" viewBox="0 0 560 260" fill="none" aria-hidden="true">
+              <ellipse cx="280" cy="130" rx="236" ry="102" stroke="currentColor" stroke-width="1.25" stroke-dasharray="5 6"></ellipse>
+              <ellipse cx="280" cy="130" rx="158" ry="68" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"></ellipse>
+            </svg>
+            <div class="orbital-glow" aria-hidden="true"></div>
+            <div class="orbital-center">
+              <span class="wordmark-dot" aria-hidden="true"></span>
+              <span>Lumora</span>
+            </div>
+            <ul class="orbital-satellites" aria-label="Core connected capabilities">
+              <li class="orbit-pill orbit-pill-1">AI check-ins</li>
+              <li class="orbit-pill orbit-pill-2">Mood &amp; sleep</li>
+              <li class="orbit-pill orbit-pill-3">Private journal</li>
+              <li class="orbit-pill orbit-pill-4">Therapists</li>
+              <li class="orbit-pill orbit-pill-5">Encrypted notes</li>
+              <li class="orbit-pill orbit-pill-6">Zero ad tracking</li>
+            </ul>
           </div>
-          <div class="stack-card">
-            <span class="stack-tag stack-tag-apricot">Timers</span>
-            <h3>Meditation timer</h3>
-            <p>Audio tracks separated from the moment a panic spike hits.</p>
-          </div>
-          <div class="stack-card">
-            <span class="stack-tag stack-tag-coral">Chatbots</span>
-            <h3>Generic chatbots</h3>
-            <p>Conversations that forget prior context or train external ad models.</p>
-          </div>
-          <div class="stack-card">
-            <span class="stack-tag">Intake</span>
-            <h3>Clinic intake forms</h3>
-            <p>Repeating the same backstory before every new therapy session.</p>
-          </div>
-          <div class="stack-card stack-card-lumora">
-            <span class="stack-tag">Lumora</span>
-            <h3>One connected space</h3>
-            <p>AI check-ins, mood and sleep logs, a private journal, and optional therapist summary handover stay linked inside one account.</p>
-          </div>
+          <p class="orbital-caption">One connected space linking AI check-ins, daily mood and sleep logs, a private journal, and optional therapist summary handover.</p>
         </div>
       </div>
     </section>
@@ -611,7 +724,25 @@
               <label class="field-label" for="waitlist-email">Email address</label>
               <div class="input-row">
                 <input class="text-input" id="waitlist-email" name="email" type="email" autocomplete="email" aria-describedby="access-feedback" placeholder="name@domain.com">
-                <button class="btn btn-ink" type="submit">Request early access</button>
+                <button class="loop-btn" type="submit">
+                  <span class="loop-btn-circle" aria-hidden="true">
+                    <span class="loop-wipe loop-wipe-1"></span>
+                    <span class="loop-wipe loop-wipe-2"></span>
+                    <span class="loop-wipe loop-wipe-3"></span>
+                    <span class="loop-wipe loop-wipe-4"></span>
+                    <span class="loop-btn-arrows">
+                      <svg class="loop-arrow loop-arrow-in" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                      <svg class="loop-arrow loop-arrow-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+                    </span>
+                  </span>
+                  <span class="loop-btn-pill">
+                    <span class="loop-wipe loop-wipe-1" aria-hidden="true"></span>
+                    <span class="loop-wipe loop-wipe-2" aria-hidden="true"></span>
+                    <span class="loop-wipe loop-wipe-3" aria-hidden="true"></span>
+                    <span class="loop-wipe loop-wipe-4" aria-hidden="true"></span>
+                    <span class="loop-btn-label">Request early access</span>
+                  </span>
+                </button>
               </div>
               <p class="access-limit">Planned for iOS and Android. No payment details requested.</p>
               <p class="access-feedback" id="access-feedback" aria-live="polite"></p>
@@ -753,6 +884,7 @@
   <script>
     (function () {
       const siteHeader = document.querySelector(".site-header");
+      const navPill = document.getElementById("nav-pill");
       const navToggle = document.querySelector(".nav-toggle");
       const navMenu = document.getElementById("main-menu");
       const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -769,9 +901,244 @@
         }
       });
 
-      // Single rAF scroll loop driving header elevation, bounded parallax, and outro wave.
-      const heroStage = document.querySelector(".hero-stage");
-      const heroBg = document.querySelector(".hero-bg");
+      // Kinetic cycling hero words.
+      const heroWords = [
+        "check-ins",
+        "mood notes",
+        "late nights",
+        "journaling",
+        "therapists",
+        "sleep logs",
+        "grounding",
+        "clarity"
+      ];
+      const heroRotator = document.getElementById("hero-rotator");
+      let heroWordIndex = 0;
+      let heroWordEls = [];
+
+      function buildWordElement(word, isActive) {
+        const span = document.createElement("span");
+        span.className = "hero-word" + (isActive ? " is-active" : "");
+        span.setAttribute("data-word", word);
+        Array.from(word).forEach(function (ch, idx) {
+          const charEl = document.createElement("span");
+          charEl.className = "hero-char";
+          charEl.style.setProperty("--char-delay", (idx * 24) + "ms");
+          charEl.style.setProperty("--char-deg", (idx % 2 === 0 ? -7 : 7) + "deg");
+          charEl.textContent = ch === " " ? "\u00A0" : ch;
+          span.appendChild(charEl);
+        });
+        return span;
+      }
+
+      if (heroRotator) {
+        heroRotator.innerHTML = "";
+        heroWordEls = heroWords.map(function (w, i) {
+          const el = buildWordElement(w, i === 0);
+          heroRotator.appendChild(el);
+          return el;
+        });
+      }
+
+      function cycleHeroWord() {
+        if (!heroWordEls.length || reducedMotionQuery.matches) {
+          return;
+        }
+        const prevEl = heroWordEls[heroWordIndex];
+        heroWordIndex = (heroWordIndex + 1) % heroWordEls.length;
+        const nextEl = heroWordEls[heroWordIndex];
+
+        prevEl.classList.remove("is-active", "is-entering");
+        prevEl.classList.add("is-leaving");
+        nextEl.classList.remove("is-leaving");
+        void nextEl.offsetWidth;
+        nextEl.classList.add("is-active", "is-entering");
+
+        setTimeout(function () {
+          prevEl.classList.remove("is-leaving");
+        }, 620);
+      }
+
+      // 11x3 (7x3 mobile) Bauhaus geometric tile matrix.
+      const shapePaths = {
+        square: '<rect width="100" height="100" fill="currentColor"></rect>',
+        circle: '<circle cx="50" cy="50" r="50" fill="currentColor"></circle>',
+        diamond: '<polygon points="50,0 100,50 50,100 0,50" fill="currentColor"></polygon>',
+        triBr: '<polygon points="100,0 100,100 0,100" fill="currentColor"></polygon>',
+        triTl: '<polygon points="0,0 100,0 0,100" fill="currentColor"></polygon>',
+        quarter: '<path d="M0,100 L0,0 A100,100 0 0 1 100,100 Z" fill="currentColor"></path>',
+        arch: '<path d="M0,100 V50 A50,50 0 0 1 100,50 V100 Z" fill="currentColor"></path>',
+        scoop: '<path d="M0,0 H100 V100 A50,50 0 0 0 0,100 Z" fill="currentColor"></path>',
+        leaf: '<path d="M0,100 A100,100 0 0 1 100,0 A100,100 0 0 1 0,100 Z" fill="currentColor"></path>'
+      };
+
+      const heroTiles = [
+        { color: "sage", shape: "square" },
+        { color: "coral", shape: "circle" },
+        { color: "sky", shape: "arch" },
+        { color: "lime", shape: "leaf" },
+        { color: "apricot", shape: "triBr" },
+        { color: "lime-light", shape: "quarter" },
+        { color: "steel", shape: "diamond" },
+        { color: "sage", shape: "scoop" },
+        { color: "coral", shape: "triTl" },
+        { color: "sky", shape: "square" },
+        { color: "lime", shape: "circle" },
+        { color: "apricot", shape: "arch" },
+        { color: "sage", shape: "leaf" },
+        { color: "coral", shape: "quarter" },
+        { color: "sky", shape: "triBr" },
+        { color: "lime-light", shape: "diamond" },
+        { color: "steel", shape: "scoop" },
+        { color: "apricot", shape: "circle" },
+        { color: "sage", shape: "triTl", desktopOnly: true },
+        { color: "coral", shape: "square", desktopOnly: true },
+        { color: "sky", shape: "leaf", desktopOnly: true },
+        { color: "lime", shape: "arch", desktopOnly: true },
+        { color: "coral", shape: "diamond", desktopOnly: true },
+        { color: "lime-light", shape: "triBr", desktopOnly: true },
+        { color: "sage", shape: "quarter", desktopOnly: true },
+        { color: "lime", shape: "scoop", desktopOnly: true }
+      ];
+
+      // [col, row, rot] tuples verified collision-free per formation.
+      const formationsDesktop = {
+        checkins: [
+          [0, 0, 0], [1, 0, 0], [2, 0, 0], [4, 0, 0], [5, 0, 0], [6, 0, 0], [7, 0, 0], [9, 0, 0], [10, 0, 0],
+          [0, 1, 0], [1, 1, 0], [3, 1, 0], [4, 1, 0], [5, 1, 0], [6, 1, 0], [8, 1, 0], [9, 1, 0], [10, 1, 0],
+          [0, 2, 0], [2, 2, 0], [3, 2, 0], [4, 2, 0], [6, 2, 0], [7, 2, 0], [8, 2, 0], [10, 2, 0]
+        ],
+        mood: [
+          [0, 0, 90], [2, 0, 0], [3, 0, 180], [4, 0, 90], [5, 0, 0], [6, 0, 90], [8, 0, 0], [9, 0, 90], [10, 0, 180],
+          [1, 1, 0], [2, 1, 0], [3, 1, 90], [4, 1, 180], [6, 1, 0], [7, 1, 90], [8, 1, 180], [9, 1, 0], [10, 1, 0],
+          [0, 2, 90], [1, 2, 0], [2, 2, 90], [4, 2, 180], [5, 2, 0], [7, 2, 90], [8, 2, 180], [9, 2, 90]
+        ],
+        journal: [
+          [0, 0, 180], [1, 0, 0], [3, 0, 90], [4, 0, 90], [5, 0, 180], [7, 0, 0], [8, 0, 90], [9, 0, 180], [10, 0, 0],
+          [0, 1, 90], [1, 1, 0], [2, 1, 180], [4, 1, 90], [5, 1, 90], [6, 1, 0], [7, 1, 180], [9, 1, 90], [10, 1, 180],
+          [0, 2, 0], [2, 2, 90], [3, 2, 180], [4, 2, 0], [5, 2, 180], [6, 2, 90], [8, 2, 0], [9, 2, 90]
+        ],
+        therapists: [
+          [1, 0, 90], [2, 0, 0], [3, 0, 90], [4, 0, 180], [6, 0, 90], [7, 0, 180], [8, 0, 0], [9, 0, 90], [10, 0, 180],
+          [0, 1, 0], [1, 1, 0], [2, 1, 180], [3, 1, 90], [5, 1, 0], [6, 1, 90], [7, 1, 180], [8, 1, 90], [9, 1, 0],
+          [0, 2, 90], [1, 2, 0], [3, 2, 90], [4, 2, 0], [5, 2, 90], [6, 2, 180], [8, 2, 0], [10, 2, 90]
+        ]
+      };
+
+      const formationsMobile = {
+        checkins: [
+          [0, 0, 0], [1, 0, 0], [2, 0, 0], [4, 0, 0], [5, 0, 0], [6, 0, 0],
+          [0, 1, 0], [1, 1, 0], [2, 1, 0], [3, 1, 0], [5, 1, 0], [6, 1, 0],
+          [0, 2, 0], [2, 2, 0], [3, 2, 0], [4, 2, 0], [5, 2, 0], [6, 2, 0]
+        ],
+        mood: [
+          [0, 0, 90], [1, 0, 0], [3, 0, 180], [4, 0, 90], [5, 0, 0], [6, 0, 90],
+          [0, 1, 0], [2, 1, 0], [3, 1, 90], [4, 1, 180], [5, 1, 0], [6, 1, 90],
+          [0, 2, 90], [1, 2, 0], [2, 2, 90], [3, 2, 180], [4, 2, 0], [6, 2, 90]
+        ],
+        journal: [
+          [0, 0, 180], [2, 0, 0], [3, 0, 90], [4, 0, 90], [5, 0, 180], [6, 0, 0],
+          [0, 1, 90], [1, 1, 0], [2, 1, 180], [3, 1, 90], [4, 1, 90], [6, 1, 0],
+          [1, 2, 0], [2, 2, 90], [3, 2, 180], [4, 2, 0], [5, 2, 180], [6, 2, 90]
+        ],
+        therapists: [
+          [0, 0, 90], [1, 0, 0], [2, 0, 90], [3, 0, 180], [5, 0, 90], [6, 0, 180],
+          [0, 1, 0], [1, 1, 0], [3, 1, 180], [4, 1, 90], [5, 1, 0], [6, 1, 90],
+          [0, 2, 90], [2, 2, 0], [3, 2, 90], [4, 2, 0], [5, 2, 90], [6, 2, 180]
+        ]
+      };
+
+      const matrixEl = document.getElementById("hero-matrix");
+      const formationKeys = ["checkins", "mood", "journal", "therapists"];
+      const formationBtns = Array.from(document.querySelectorAll(".hero-cat-btn"));
+      let activeFormation = "checkins";
+      let tileEls = [];
+      let baseCoordsDesktop = formationsDesktop.checkins;
+      let baseCoordsMobile = formationsMobile.checkins;
+
+      function applyTileBaseGrid() {
+        const isMobile = window.innerWidth <= 767;
+        const baseList = isMobile ? baseCoordsMobile : baseCoordsDesktop;
+        tileEls.forEach(function (el, idx) {
+          if (isMobile && idx >= baseList.length) {
+            return;
+          }
+          const pos = baseList[idx];
+          el.style.gridColumn = String(pos[0] + 1);
+          el.style.gridRow = String(pos[1] + 1);
+        });
+      }
+
+      function applyFormation(key) {
+        activeFormation = key;
+        const isMobile = window.innerWidth <= 767;
+        const targetList = isMobile ? formationsMobile[key] : formationsDesktop[key];
+        const baseList = isMobile ? baseCoordsMobile : baseCoordsDesktop;
+
+        formationBtns.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.formation === key));
+        });
+
+        tileEls.forEach(function (el, idx) {
+          if (isMobile && idx >= targetList.length) {
+            return;
+          }
+          const base = baseList[idx];
+          const target = targetList[idx];
+          const dx = (target[0] - base[0]) * 100;
+          const dy = (target[1] - base[1]) * 100;
+          const rot = reducedMotionQuery.matches ? 0 : target[2];
+          el.style.transform = "translate3d(" + dx + "%, " + dy + "%, 0) rotate(" + rot + "deg)";
+        });
+      }
+
+      if (matrixEl) {
+        heroTiles.forEach(function (tile, idx) {
+          const cell = document.createElement("div");
+          cell.className = "hero-el-cell tile-" + tile.color + (tile.desktopOnly ? " tile-desktop-only" : "");
+          cell.style.setProperty("--tile-delay", (idx * 14) + "ms");
+          cell.innerHTML = '<svg class="hero-el-svg" viewBox="0 0 100 100" aria-hidden="true">' + shapePaths[tile.shape] + "</svg>";
+          matrixEl.appendChild(cell);
+          tileEls.push(cell);
+        });
+        applyTileBaseGrid();
+        applyFormation("checkins");
+      }
+
+      let heroCycleTimer = null;
+      function startHeroCycle() {
+        if (heroCycleTimer !== null) {
+          clearInterval(heroCycleTimer);
+          heroCycleTimer = null;
+        }
+        if (reducedMotionQuery.matches) {
+          return;
+        }
+        heroCycleTimer = setInterval(function () {
+          cycleHeroWord();
+          const nextIdx = (formationKeys.indexOf(activeFormation) + 1) % formationKeys.length;
+          applyFormation(formationKeys[nextIdx]);
+        }, 3400);
+      }
+
+      formationBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyFormation(btn.dataset.formation);
+          startHeroCycle();
+        });
+      });
+
+      startHeroCycle();
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener("change", function () {
+          applyFormation(activeFormation);
+          startHeroCycle();
+        });
+      }
+
+      // Single rAF scroll loop driving compact nav morph, distraction scroll scale, 3D demo tilt, parallax, and outro wave.
+      const distractionFrame = document.getElementById("distraction-frame");
+      const demoWindow = document.getElementById("demo-window");
       const communityCard = document.getElementById("community-card");
       const communityBg = document.getElementById("community-bg");
       const outroWave = document.getElementById("outro-wave");
@@ -781,22 +1148,45 @@
         scrollQueued = false;
         const y = window.scrollY;
         const isReduced = reducedMotionQuery.matches;
+        const vh = window.innerHeight || 1;
 
         // Read phase first to avoid layout thrash.
-        const heroHeight = heroStage ? Math.max(1, heroStage.offsetHeight) : 1;
-        const vh = window.innerHeight || 1;
+        const noiseRect = distractionFrame ? distractionFrame.getBoundingClientRect() : null;
+        const demoRect = demoWindow ? demoWindow.getBoundingClientRect() : null;
         const communityRect = communityCard ? communityCard.getBoundingClientRect() : null;
         const waveRect = outroWave ? outroWave.getBoundingClientRect() : null;
 
         // Write phase.
-        siteHeader.classList.toggle("is-scrolled", y > 12);
+        if (navPill) {
+          navPill.classList.toggle("is-compact", y > 80);
+        }
 
-        if (heroBg) {
+        if (distractionFrame && noiseRect) {
           if (isReduced) {
-            heroBg.style.setProperty("--hero-y", "0px");
+            distractionFrame.style.setProperty("--noise-scale", "1");
+            distractionFrame.style.setProperty("--noise-radius", "24px");
+            distractionFrame.style.setProperty("--noise-spread", "0");
           } else {
-            const heroProgress = Math.min(1, Math.max(0, y / heroHeight));
-            heroBg.style.setProperty("--hero-y", (heroProgress * 44).toFixed(1) + "px");
+            const p = Math.min(1, Math.max(0, (vh - noiseRect.top) / (vh * 0.85)));
+            const scale = 0.93 + p * 0.07;
+            const radius = 24 - p * 18;
+            const spread = Math.min(1, Math.max(0, (vh * 0.65 - noiseRect.top) / (vh * 0.7)));
+            distractionFrame.style.setProperty("--noise-scale", scale.toFixed(4));
+            distractionFrame.style.setProperty("--noise-radius", radius.toFixed(1) + "px");
+            distractionFrame.style.setProperty("--noise-spread", spread.toFixed(3));
+          }
+        }
+
+        if (demoWindow && demoRect) {
+          if (isReduced) {
+            demoWindow.style.setProperty("--demo-tilt", "0deg");
+            demoWindow.style.setProperty("--demo-scale", "1");
+          } else {
+            const dp = Math.min(1, Math.max(0, (vh - demoRect.top) / (vh * 0.72)));
+            const tilt = (1 - dp) * 9;
+            const dScale = 0.96 + dp * 0.04;
+            demoWindow.style.setProperty("--demo-tilt", tilt.toFixed(2) + "deg");
+            demoWindow.style.setProperty("--demo-scale", dScale.toFixed(4));
           }
         }
 
@@ -831,7 +1221,11 @@
       }
 
       window.addEventListener("scroll", scheduleScrollFrame, { passive: true });
-      window.addEventListener("resize", scheduleScrollFrame);
+      window.addEventListener("resize", function () {
+        applyTileBaseGrid();
+        applyFormation(activeFormation);
+        scheduleScrollFrame();
+      });
       if (reducedMotionQuery.addEventListener) {
         reducedMotionQuery.addEventListener("change", updateScrollFrames);
       }
@@ -873,7 +1267,7 @@
       });
 
       navMenu.addEventListener("click", function (event) {
-        if (event.target.tagName === "A") {
+        if (event.target.closest("a")) {
           setMenuOpen(false, false);
         }
       });
@@ -1346,7 +1740,6 @@
         renderChart(stateKey, animate);
       }
 
-      // Hero quick check-in dock activates the mood and scrolls to #demo.
       document.querySelectorAll("[data-quick-mood]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const mood = btn.dataset.quickMood;
