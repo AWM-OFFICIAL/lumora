@@ -64,21 +64,30 @@
             </div>
 
             <div class="reply-box" aria-live="polite">
-              <p class="reply-meta" id="demo-reply-meta">Scripted sample reply for Restless</p>
+              <div class="reply-head">
+                <p class="reply-meta" id="demo-reply-meta">Scripted sample reply for Restless</p>
+                <button class="reply-reset" id="demo-reset-reply" type="button" hidden>Back to mood reply</button>
+              </div>
+              <p class="reply-echo" id="demo-user-echo" hidden></p>
               <p class="reply-text" id="demo-reply-text">When your head keeps circling, writing down the loudest single task can take some pressure off. Pick one thing that can wait until tomorrow and leave it out of tonight.</p>
               <p class="reply-prompt" id="demo-reply-prompt">Follow-up: did anything specific kick this off today, or has it built up over the week?</p>
             </div>
 
             <form class="demo-form" id="demo-form" novalidate>
-              <label class="field-label" for="demo-note">Test a sample prompt</label>
+              <div class="label-row">
+                <label class="field-label" for="demo-note">Test a sample prompt</label>
+                <span class="char-count tabular" id="demo-char-count" aria-live="off">0/160</span>
+              </div>
               <div class="demo-input-row">
-                <input class="text-input" id="demo-note" name="note" type="text" maxlength="160" placeholder="Example: Can't switch off after work">
+                <input class="text-input" id="demo-note" name="note" type="text" maxlength="160" aria-describedby="demo-form-message" placeholder="Example: Can't switch off after work">
                 <button class="btn btn-primary" type="submit">Preview reply</button>
               </div>
               <div class="chip-row">
                 <span>Try:</span>
                 <button class="prompt-chip" type="button" data-prompt="Can't switch off after work">Can't switch off after work</button>
                 <button class="prompt-chip" type="button" data-prompt="Slept five hours again">Slept five hours again</button>
+                <button class="prompt-chip" type="button" data-prompt="Thoughts won't stop racing">Thoughts won't stop racing</button>
+                <button class="prompt-chip" type="button" data-prompt="Thinking about a therapist">Thinking about a therapist</button>
               </div>
               <p class="form-message" id="demo-form-message" aria-live="polite"></p>
             </form>
@@ -88,7 +97,8 @@
                 <span class="chart-title">Weekly mood and sleep trend</span>
                 <span class="chart-summary tabular" id="chart-summary">Sample average: mood 5.6/10, sleep 6.6h</span>
               </div>
-              <svg class="trend-svg" id="trend-chart" viewBox="0 0 560 210" role="img" aria-label="Sample seven-day mood and sleep trend for Restless state">
+              <p class="chart-day-readout tabular" id="chart-day-readout" aria-live="polite">Thu: mood 4/10, sleep 5.4h</p>
+              <svg class="trend-svg" id="trend-chart" viewBox="0 0 560 210" role="group" aria-label="Sample seven-day mood and sleep trend for Restless state">
                 <defs>
                   <linearGradient id="moodAreaFill" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#2D6A4F" stop-opacity="0.2"></stop>
@@ -96,13 +106,15 @@
                   </linearGradient>
                 </defs>
                 <g id="chart-grid"></g>
+                <line class="chart-active-guide" id="chart-active-guide" x1="0" y1="28" x2="0" y2="176" visibility="hidden"></line>
                 <path class="chart-mood-area" id="chart-mood-area" d=""></path>
                 <polyline class="chart-sleep-line" id="chart-sleep-line" points=""></polyline>
                 <polyline class="chart-mood-line" id="chart-mood-line" points=""></polyline>
                 <g id="chart-points"></g>
                 <g id="chart-labels"></g>
+                <g id="chart-targets"></g>
               </svg>
-              <p class="chart-caption">Sample 7-day data (changes with the selected mood above). Solid line tracks self-rated mood (1 to 10); dashed line tracks hours slept.</p>
+              <p class="chart-caption">Sample 7-day data (changes with the selected mood above). Solid line tracks self-rated mood (1 to 10); dashed line tracks hours slept. Hover, click, or tab across days to inspect exact figures.</p>
             </div>
           </div>
 
@@ -111,6 +123,16 @@
               <img src="images/app-showcase.webp" width="1400" height="933" loading="lazy" alt="Phone mockup showing the Lumora home screen with a weekly mood chart, journal and breathing buttons, and a voice chat prompt">
             </div>
             <figcaption class="media-caption">Mobile app concept showing the weekly mood chart, quick journal and breathing shortcuts, and voice check-in screen.</figcaption>
+            <dl class="showcase-notes">
+              <div class="detail-row">
+                <dt>Home overview</dt>
+                <dd>Weekly mood line, journal shortcut, and breathing exercise</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Voice input</dt>
+                <dd>Tap-to-talk check-in with saved text transcript</dd>
+              </div>
+            </dl>
           </figure>
         </div>
       </div>
@@ -220,24 +242,64 @@
           <figure class="media-frame programs-media">
             <img src="images/healing.webp" width="1200" height="654" loading="lazy" alt="A glass heart shape laced with green vines and small leaves">
           </figure>
-          <ul class="programs-list">
-            <li>
-              <h3>Anxiety</h3>
-              <p>Identify repeating thought loops and practice practical grounding steps during high-stress days.</p>
-            </li>
-            <li>
-              <h3>Grief</h3>
-              <p>Work through loss in short, unhurried readings and private writing prompts you can pause at any time.</p>
-            </li>
-            <li>
-              <h3>Burnout</h3>
-              <p>Track workload pressure alongside sleep and recovery habits to spot early warning signs sooner.</p>
-            </li>
-            <li>
-              <h3>Self-worth</h3>
-              <p>Examine self-critical habits using structured reflection exercises rather than forced positivity.</p>
-            </li>
-          </ul>
+          <div class="programs-list">
+            <details class="program-item" open>
+              <summary class="program-summary">
+                <span class="program-title">Anxiety</span>
+                <span class="program-gist">Identify repeating thought loops and practice grounding steps during high-stress days.</span>
+                <svg class="program-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </summary>
+              <div class="program-body">
+                <p class="program-prompt">Sample prompt: Write down the worry repeating today, then note one concrete action you can take in the next 24 hours.</p>
+                <p class="program-pace">Self-paced, no daily streak tracking.</p>
+              </div>
+            </details>
+            <details class="program-item">
+              <summary class="program-summary">
+                <span class="program-title">Grief</span>
+                <span class="program-gist">Work through loss in short, unhurried readings and private writing prompts you can pause at any time.</span>
+                <svg class="program-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </summary>
+              <div class="program-body">
+                <p class="program-prompt">Sample prompt: Name one memory or routine that feels heavy this week, without trying to wrap it up neatly.</p>
+                <p class="program-pace">Self-paced, no daily streak tracking.</p>
+              </div>
+            </details>
+            <details class="program-item">
+              <summary class="program-summary">
+                <span class="program-title">Burnout</span>
+                <span class="program-gist">Track workload pressure alongside sleep and recovery habits to spot early warning signs sooner.</span>
+                <svg class="program-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </summary>
+              <div class="program-body">
+                <p class="program-prompt">Sample prompt: Which recurring task drained your energy most this week, and what small boundary would reduce it?</p>
+                <p class="program-pace">Self-paced, no daily streak tracking.</p>
+              </div>
+            </details>
+            <details class="program-item">
+              <summary class="program-summary">
+                <span class="program-title">Self-worth</span>
+                <span class="program-gist">Examine self-critical habits using structured reflection exercises rather than forced positivity.</span>
+                <svg class="program-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </summary>
+              <div class="program-body">
+                <p class="program-prompt">Sample prompt: Quote one harsh sentence you told yourself today, then rewrite it as a neutral fact.</p>
+                <p class="program-pace">Self-paced, no daily streak tracking.</p>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -290,7 +352,7 @@
           <form class="access-form" id="access-form" novalidate>
             <label class="field-label" for="waitlist-email">Email address</label>
             <div class="access-input-row">
-              <input class="text-input" id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="name@domain.com">
+              <input class="text-input" id="waitlist-email" name="email" type="email" autocomplete="email" aria-describedby="access-feedback" placeholder="name@domain.com">
               <button class="btn btn-on-dark-primary" type="submit">Request early access</button>
             </div>
             <p class="access-limit">Planned for iOS and Android. No payment details requested.</p>
@@ -312,19 +374,28 @@
           <li><a href="#support">Therapists</a></li>
           <li><a href="#privacy">Privacy</a></li>
           <li><a href="mailto:hello@lumora.example">hello@lumora.example</a></li>
+          <li><a href="#top">Back to top</a></li>
         </ul>
       </div>
       <div class="footer-bottom">
         <p>Lumora is a wellness concept and does not provide medical or crisis services. If you are in immediate danger, call your local emergency number or a crisis helpline.</p>
-        <p>&copy; 2026 Lumora, a WAYYSTAR Technologies concept.</p>
+        <p>&copy; <time id="copyright-year" datetime="2026">2026</time> Lumora, a WAYYSTAR Technologies concept.</p>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
+      const siteHeader = document.querySelector(".site-header");
       const navToggle = document.querySelector(".nav-toggle");
       const navMenu = document.getElementById("main-menu");
+
+      function syncHeaderElevation() {
+        siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+      }
+
+      window.addEventListener("scroll", syncHeaderElevation, { passive: true });
+      syncHeaderElevation();
 
       function setMenuOpen(isOpen, restoreFocus) {
         navMenu.classList.toggle("open", isOpen);
@@ -346,9 +417,82 @@
         }
       });
 
+      document.addEventListener("click", function (event) {
+        if (navMenu.classList.contains("open") && !siteHeader.contains(event.target)) {
+          setMenuOpen(false, false);
+        }
+      });
+
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && navMenu.classList.contains("open")) {
           setMenuOpen(false, true);
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 767 && navMenu.classList.contains("open")) {
+          setMenuOpen(false, false);
+        }
+      });
+
+      const trackedIds = ["companion", "demo", "support", "privacy"];
+      const navSectionLinks = Array.from(navMenu.querySelectorAll("a[href^='#']")).filter(function (link) {
+        return trackedIds.includes(link.getAttribute("href").slice(1));
+      });
+
+      if ("IntersectionObserver" in window && navSectionLinks.length) {
+        const sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) {
+              return;
+            }
+            const id = entry.target.id;
+            navSectionLinks.forEach(function (link) {
+              if (link.getAttribute("href") === "#" + id) {
+                link.setAttribute("aria-current", "location");
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
+          });
+        }, { rootMargin: "-30% 0px -55% 0px", threshold: 0 });
+
+        trackedIds.forEach(function (id) {
+          const section = document.getElementById(id);
+          if (section) {
+            sectionObserver.observe(section);
+          }
+        });
+      }
+
+      const BASE_YEAR = 2026;
+      const MAX_TIMEOUT_MS = 2147483647;
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const yearEl = document.getElementById("copyright-year");
+      let yearTimer = null;
+
+      function syncCopyrightYear(nowOverride) {
+        const now = nowOverride instanceof Date ? nowOverride : new Date();
+        const year = Math.max(BASE_YEAR, now.getFullYear());
+        if (yearEl) {
+          yearEl.textContent = String(year);
+          yearEl.setAttribute("datetime", String(year));
+        }
+        if (yearTimer !== null) {
+          clearTimeout(yearTimer);
+          yearTimer = null;
+        }
+        const nextNewYear = new Date(year + 1, 0, 1, 0, 0, 0, 50);
+        const msUntilNextYear = nextNewYear.getTime() - now.getTime();
+        const delay = msUntilNextYear > MAX_TIMEOUT_MS ? DAY_MS : Math.max(1000, msUntilNextYear);
+        yearTimer = setTimeout(syncCopyrightYear, delay);
+        return { year: year, delay: delay };
+      }
+
+      syncCopyrightYear();
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          syncCopyrightYear();
         }
       });
 
@@ -421,16 +565,24 @@
       const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
       const moodButtons = Array.from(document.querySelectorAll(".mood-btn"));
       const replyMeta = document.getElementById("demo-reply-meta");
+      const replyReset = document.getElementById("demo-reset-reply");
+      const userEcho = document.getElementById("demo-user-echo");
       const replyText = document.getElementById("demo-reply-text");
       const replyPrompt = document.getElementById("demo-reply-prompt");
       const chartSvg = document.getElementById("trend-chart");
       const chartSummary = document.getElementById("chart-summary");
+      const chartDayReadout = document.getElementById("chart-day-readout");
       const chartGrid = document.getElementById("chart-grid");
+      const chartActiveGuide = document.getElementById("chart-active-guide");
       const chartMoodArea = document.getElementById("chart-mood-area");
       const chartMoodLine = document.getElementById("chart-mood-line");
       const chartSleepLine = document.getElementById("chart-sleep-line");
       const chartPoints = document.getElementById("chart-points");
       const chartLabels = document.getElementById("chart-labels");
+      const chartTargets = document.getElementById("chart-targets");
+
+      let activeMoodKey = "restless";
+      let activeDayIndex = 3;
 
       const svgNS = "http://www.w3.org/2000/svg";
 
@@ -443,6 +595,25 @@
           el.textContent = text;
         }
         return el;
+      }
+
+      function setActiveDay(stateKey, index) {
+        const state = moodStates[stateKey];
+        const left = 36;
+        const right = 472;
+        const stepX = (right - left) / (days.length - 1);
+        const x = left + index * stepX;
+        activeDayIndex = index;
+
+        chartActiveGuide.setAttribute("x1", x.toFixed(1));
+        chartActiveGuide.setAttribute("x2", x.toFixed(1));
+        chartActiveGuide.setAttribute("visibility", "visible");
+
+        chartDayReadout.textContent = days[index] + ": mood " + state.mood[index] + "/10, sleep " + state.sleep[index].toFixed(1) + "h";
+
+        Array.from(chartTargets.querySelectorAll(".chart-hit-target")).forEach(function (target, i) {
+          target.classList.toggle("is-active", i === index);
+        });
       }
 
       function renderChart(stateKey) {
@@ -469,6 +640,7 @@
         chartGrid.innerHTML = "";
         chartPoints.innerHTML = "";
         chartLabels.innerHTML = "";
+        chartTargets.innerHTML = "";
 
         [2, 5, 8, 10].forEach(function (tick) {
           const y = yMood(tick);
@@ -528,6 +700,41 @@
             r: isHighlighted ? 5.5 : 3.75,
             class: isHighlighted ? "chart-dot-peak" : "chart-dot-mood"
           }));
+
+          const targetGroup = makeSvgEl("g", {
+            class: "chart-hit-target",
+            tabindex: "0",
+            role: "button",
+            "aria-label": day + ": mood " + state.mood[i] + " out of 10, sleep " + state.sleep[i].toFixed(1) + " hours"
+          });
+          targetGroup.appendChild(makeSvgEl("rect", {
+            x: (x - stepX / 2).toFixed(1),
+            y: top - 10,
+            width: stepX.toFixed(1),
+            height: (bottom - top + 36).toFixed(1),
+            class: "chart-hit-area"
+          }));
+          targetGroup.appendChild(makeSvgEl("circle", {
+            cx: moodCoords[i].x.toFixed(1),
+            cy: moodCoords[i].y.toFixed(1),
+            r: 8.5,
+            class: "chart-hit-ring"
+          }));
+
+          function activateDay() {
+            setActiveDay(stateKey, i);
+          }
+
+          targetGroup.addEventListener("mouseenter", activateDay);
+          targetGroup.addEventListener("click", activateDay);
+          targetGroup.addEventListener("focus", activateDay);
+          targetGroup.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              activateDay();
+            }
+          });
+          chartTargets.appendChild(targetGroup);
         });
 
         const lastMood = moodCoords[moodCoords.length - 1];
@@ -573,14 +780,29 @@
           "text-anchor": "middle",
           class: "chart-direct-label chart-direct-mood"
         }, state.noteLabel));
+
+        setActiveDay(stateKey, state.noteIndex);
+      }
+
+      const demoForm = document.getElementById("demo-form");
+      const demoNote = document.getElementById("demo-note");
+      const demoCharCount = document.getElementById("demo-char-count");
+      const demoMessage = document.getElementById("demo-form-message");
+
+      function updateCharCount() {
+        demoCharCount.textContent = demoNote.value.length + "/160";
       }
 
       function selectMood(stateKey) {
         const state = moodStates[stateKey];
+        activeMoodKey = stateKey;
         moodButtons.forEach(function (btn) {
           btn.setAttribute("aria-pressed", String(btn.dataset.mood === stateKey));
         });
         replyMeta.textContent = "Scripted sample reply for " + state.label;
+        replyReset.hidden = true;
+        userEcho.hidden = true;
+        userEcho.textContent = "";
         replyText.textContent = state.reply;
         replyPrompt.textContent = state.prompt;
         renderChart(stateKey);
@@ -589,15 +811,27 @@
       moodButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
           selectMood(btn.dataset.mood);
-          document.getElementById("demo-form-message").textContent = "";
-          document.getElementById("demo-form-message").classList.remove("is-error");
-          document.getElementById("demo-note").removeAttribute("aria-invalid");
+          demoMessage.textContent = "";
+          demoMessage.classList.remove("is-error");
+          demoNote.removeAttribute("aria-invalid");
         });
       });
 
-      const demoForm = document.getElementById("demo-form");
-      const demoNote = document.getElementById("demo-note");
-      const demoMessage = document.getElementById("demo-form-message");
+      replyReset.addEventListener("click", function () {
+        selectMood(activeMoodKey);
+        demoMessage.textContent = "";
+        demoMessage.classList.remove("is-error");
+        demoNote.removeAttribute("aria-invalid");
+      });
+
+      demoNote.addEventListener("input", function () {
+        updateCharCount();
+        if (demoNote.getAttribute("aria-invalid") === "true") {
+          demoNote.removeAttribute("aria-invalid");
+          demoMessage.classList.remove("is-error");
+          demoMessage.textContent = "";
+        }
+      });
 
       function previewPrompt(rawValue) {
         const cleaned = rawValue.trim();
@@ -618,6 +852,10 @@
           });
         });
 
+        userEcho.textContent = "You wrote: \"" + cleaned + "\"";
+        userEcho.hidden = false;
+        replyReset.hidden = false;
+
         if (match) {
           replyMeta.textContent = "Related scripted sample (" + match.topic + ")";
           replyText.textContent = match.reply;
@@ -625,7 +863,7 @@
           demoMessage.textContent = "Matched the \"" + match.topic + "\" scripted topic in your browser. Nothing was sent to a server.";
         } else {
           replyMeta.textContent = "No scripted match in this preview";
-          replyText.textContent = "This browser demo matches only a few topics (sleep, work pressure, racing thoughts, and therapists), so it cannot give a tailored answer to \"" + cleaned + "\".";
+          replyText.textContent = "This browser demo matches only four topics (sleep, work pressure, racing thoughts, and therapists), so it cannot give a tailored answer to that note.";
           replyPrompt.textContent = "Try mentioning sleep, work, anxiety, or speaking with a therapist.";
           demoMessage.textContent = "Demo runs locally with scripted replies only.";
         }
@@ -639,10 +877,12 @@
       document.querySelectorAll(".prompt-chip").forEach(function (chip) {
         chip.addEventListener("click", function () {
           demoNote.value = chip.dataset.prompt;
+          updateCharCount();
           previewPrompt(demoNote.value);
         });
       });
 
+      updateCharCount();
       selectMood("restless");
 
       const STORAGE_KEY = "lumora_preview_email";
@@ -667,6 +907,14 @@
       } catch (err) {
         // Ignore storage restrictions in private browsing contexts.
       }
+
+      emailInput.addEventListener("input", function () {
+        if (emailInput.getAttribute("aria-invalid") === "true") {
+          emailInput.removeAttribute("aria-invalid");
+          accessFeedback.classList.remove("is-error");
+          accessFeedback.textContent = "";
+        }
+      });
 
       accessForm.addEventListener("submit", function (event) {
         event.preventDefault();
