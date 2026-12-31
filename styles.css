@@ -7,6 +7,9 @@
   --deep: #102419;
   --ink: #16231C;
   --muted: #42564B;
+  --control-border: #62756A;
+  --chart-secondary: #586E61;
+  --scrollbar-thumb: #62756A;
   --accent: #2D6A4F;
   --accent-soft: #DCEBE1;
   --on-dark: #EDF3EE;
@@ -14,6 +17,8 @@
   --on-dark-accent: #8FD3A8;
   --danger: #9B2C2C;
   --danger-bg: #FBF1F1;
+  --danger-on-dark: #FECACA;
+  --danger-border-on-dark: #FCA5A5;
   --rule: rgba(22, 35, 28, 0.14);
   --rule-dark: rgba(237, 243, 238, 0.18);
   --radius-media: 4px;
@@ -35,7 +40,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1rem);
   overflow-x: clip;
-  scrollbar-color: #93A79B var(--canvas);
+  scrollbar-color: var(--scrollbar-thumb) var(--canvas);
 }
 
 body {
@@ -167,15 +172,32 @@ input {
   top: 0;
   z-index: 40;
   min-height: var(--header-height);
-  background-color: rgba(246, 247, 242, 0.94);
+  background-color: var(--canvas);
   border-bottom: 1px solid var(--rule);
-  backdrop-filter: blur(8px);
   transition: box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(246, 247, 242, 0.98);
   box-shadow: 0 6px 20px -14px rgba(16, 36, 25, 0.28);
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .site-header {
+    background-color: rgba(246, 247, 242, 0.86);
+    backdrop-filter: blur(12px);
+  }
+
+  .site-header.is-scrolled {
+    background-color: rgba(246, 247, 242, 0.94);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .site-header,
+  .site-header.is-scrolled {
+    background-color: var(--canvas);
+    backdrop-filter: none;
+  }
 }
 
 .nav-bar {
@@ -232,7 +254,7 @@ input {
 .nav-toggle {
   display: none;
   background-color: transparent;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-control);
   padding: 0.45rem 0.9rem;
   font-size: 0.95rem;
@@ -411,6 +433,15 @@ input {
   object-position: 76% center;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bg {
+    top: -8%;
+    height: 116%;
+    transform: translate3d(0, var(--hero-shift, 0px), 0);
+    will-change: transform;
+  }
+}
+
 .hero-scrim {
   position: absolute;
   inset: 0;
@@ -490,7 +521,7 @@ input {
   min-height: 2.5rem;
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-control);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control-border);
   background-color: var(--canvas);
   color: var(--ink);
   font-size: 0.95rem;
@@ -615,7 +646,7 @@ input {
   min-width: 0;
   min-height: 2.75rem;
   padding: 0.6rem 0.9rem;
-  border: 1px solid rgba(22, 35, 28, 0.28);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-control);
   background-color: #FFFFFF;
   color: var(--ink);
@@ -624,7 +655,7 @@ input {
 }
 
 .text-input::placeholder {
-  color: #55685D;
+  color: var(--muted);
 }
 
 .text-input:hover {
@@ -632,6 +663,7 @@ input {
 }
 
 .text-input[aria-invalid="true"] {
+  border-width: 1.5px;
   border-color: var(--danger);
   background-color: var(--danger-bg);
 }
@@ -650,7 +682,7 @@ input {
   min-height: 2.1rem;
   padding: 0.25rem 0.7rem;
   border-radius: var(--radius-control);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control-border);
   background-color: transparent;
   color: var(--ink);
   font-size: 0.88rem;
@@ -723,7 +755,7 @@ input {
 }
 
 .chart-active-guide {
-  stroke: rgba(27, 59, 43, 0.28);
+  stroke: var(--control-border);
   stroke-width: 1;
   stroke-dasharray: 3 3;
 }
@@ -773,7 +805,7 @@ input {
 
 .chart-sleep-line {
   fill: none;
-  stroke: #6E8276;
+  stroke: var(--chart-secondary);
   stroke-width: 1.75;
   stroke-dasharray: 4 3;
 }
@@ -792,7 +824,7 @@ input {
 
 .chart-dot-sleep {
   fill: #FFFFFF;
-  stroke: #6E8276;
+  stroke: var(--chart-secondary);
   stroke-width: 1.75;
 }
 
@@ -818,7 +850,12 @@ input {
 }
 
 .chart-direct-sleep {
-  fill: #4B6054;
+  fill: var(--muted);
+}
+
+.chart-leader-line {
+  stroke: var(--forest);
+  stroke-width: 1;
 }
 
 .chart-caption {
@@ -1019,12 +1056,6 @@ input {
   max-width: 58ch;
 }
 
-.program-pace {
-  margin-top: 0.45rem;
-  font-size: 0.89rem;
-  color: var(--muted);
-}
-
 /* Section 8: Privacy */
 .privacy-media {
   aspect-ratio: 3 / 2;
@@ -1141,7 +1172,8 @@ input {
 }
 
 .access-input-row .text-input[aria-invalid="true"] {
-  border-color: #FCA5A5;
+  border-width: 1.5px;
+  border-color: var(--danger-border-on-dark);
   background-color: #FFFFFF;
   color: var(--ink);
 }
@@ -1164,7 +1196,7 @@ input {
 }
 
 .access-feedback.is-error {
-  color: #FECACA;
+  color: var(--danger-on-dark);
   font-weight: 500;
 }
 
