@@ -4,110 +4,148 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lumora: private AI support, mood notes, and therapists</title>
-  <meta name="description" content="Lumora brings together private AI check-ins, daily mood and sleep notes, a searchable journal, and licensed human therapists in one app.">
-  <meta name="theme-color" content="#F6F7F2">
+  <meta name="description" content="Lumora combines private AI check-ins, daily mood and sleep logs, a searchable journal, and licensed human therapists in one app.">
+  <meta name="theme-color" content="#F0F0F0">
   <link rel="canonical" href="https://lumora-zeta-green.vercel.app/">
   <meta property="og:title" content="Lumora: private AI support, mood notes, and therapists">
-  <meta property="og:description" content="Lumora brings together private AI check-ins, daily mood and sleep notes, a searchable journal, and licensed human therapists in one app.">
+  <meta property="og:description" content="Lumora combines private AI check-ins, daily mood and sleep logs, a searchable journal, and licensed human therapists in one app.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23102419'/><circle cx='32' cy='32' r='14' fill='none' stroke='%238FD3A8' stroke-width='3'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23141413'/><circle cx='32' cy='32' r='16' fill='%23C4F041'/></svg>">
   <link rel="preload" as="image" href="images/hero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
-    <nav class="wrap nav-bar" aria-label="Main navigation">
-      <a class="wordmark" href="#top">Lumora</a>
+    <nav class="nav-pill" aria-label="Main navigation">
+      <a class="wordmark" href="#top"><span class="wordmark-dot" aria-hidden="true"></span>Lumora</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
       <ul class="nav-links" id="main-menu">
-        <li><a href="#companion">Companion</a></li>
-        <li><a href="#demo">Try a check-in</a></li>
-        <li><a href="#support">Therapists</a></li>
-        <li><a href="#privacy">Privacy</a></li>
-        <li><a class="btn btn-primary" href="#early-access">Get early access</a></li>
+        <li><a href="#why-lumora">Why Lumora</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-ink" href="#early-access">Get early access</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-heading">
-      <img class="hero-bg" src="images/hero.webp" width="1400" height="933" alt="" fetchpriority="high">
-      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap">
-        <div class="hero-content">
-          <h1 id="hero-heading">Private AI support, mood notes, and licensed therapists in one app</h1>
-          <p class="hero-lead">Lumora gives you a private place to talk through hard days, log how sleep and stress affect your mood, and book a human therapist when you want clinical care.</p>
+        <div class="hero-copy">
+          <h1 id="hero-heading">Lumora, your private mental wellness companion</h1>
+          <p class="hero-lead">Talk through hard days with an AI companion, log how sleep shapes your mood, keep a private journal, and book a licensed therapist when you want clinical care.</p>
           <div class="hero-actions">
-            <a class="btn btn-on-dark-primary" href="#demo">Try a sample check-in</a>
-            <a class="btn btn-on-dark-secondary" href="#early-access">Get early access</a>
+            <a class="btn btn-lime" href="#demo">Try a sample check-in</a>
+            <a class="btn btn-outline" href="#early-access">Get early access</a>
           </div>
           <p class="hero-status">Concept preview. iOS and Android apps are in development.</p>
+        </div>
+
+        <div class="hero-stage">
+          <figure class="stage-card stage-card-hero">
+            <img src="images/hero.webp" width="1400" height="933" alt="A person standing on a sunlit green hillside looking out over mist-filled valleys" fetchpriority="high">
+          </figure>
+          <figure class="stage-card stage-card-phone">
+            <img src="images/app-showcase.webp" width="1400" height="933" alt="Phone mockup showing the Lumora home screen with weekly mood chart, journal and breathing buttons, and voice chat prompt">
+            <figcaption class="stage-caption">Mobile app concept: weekly trend, quick journal, and voice input</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="band band-surface demo-section" id="demo" aria-labelledby="demo-heading">
+    <section class="noise-section" id="noise" aria-labelledby="noise-heading">
       <div class="wrap">
-        <div class="section-intro">
+        <div class="noise-card">
+          <h2 id="noise-heading">Too many loud thoughts to carry alone</h2>
+          <ul class="noise-pills" aria-label="Common mental load moments">
+            <li class="noise-pill noise-pill-sky">Can't switch off after work</li>
+            <li class="noise-pill">Awake again at 2am</li>
+            <li class="noise-pill noise-pill-apricot">Same worry looping all week</li>
+            <li class="noise-pill noise-pill-coral">No energy to explain from scratch</li>
+            <li class="noise-pill">Blank journal page</li>
+            <li class="noise-pill noise-pill-sage">Weeks until a therapist slot</li>
+            <li class="noise-pill noise-pill-lime">Is poor sleep driving this dip</li>
+            <li class="noise-pill">Hard to spot patterns</li>
+            <li class="noise-pill noise-pill-sky">Five minutes to reset</li>
+          </ul>
+          <p class="noise-foot">Lumora keeps check-ins, notes, sleep logs, and therapist booking connected inside one private space.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="demo-heading">
+      <div class="wrap">
+        <div class="section-head">
           <h2 id="demo-heading">See how a daily check-in works</h2>
           <p>Replies and weekly figures use scripted browser data and stay off any server.</p>
         </div>
 
-        <div class="demo-grid">
-          <div class="demo-panel">
-            <span class="field-label" id="mood-group-label">Sample mood state</span>
-            <div class="mood-group" role="group" aria-labelledby="mood-group-label">
-              <button class="mood-btn" type="button" data-mood="restless" aria-pressed="true">Restless</button>
-              <button class="mood-btn" type="button" data-mood="drained" aria-pressed="false">Drained</button>
-              <button class="mood-btn" type="button" data-mood="okay" aria-pressed="false">Okay</button>
-              <button class="mood-btn" type="button" data-mood="overwhelmed" aria-pressed="false">Overwhelmed</button>
+        <div class="demo-window">
+          <div class="window-bar">
+            <span class="window-title">
+              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              Lumora preview
+            </span>
+            <span class="window-tag mono">Scripted browser data</span>
+          </div>
+
+          <div class="window-body">
+            <div class="demo-pane demo-pane-left">
+              <span class="field-label" id="mood-group-label">Sample mood state</span>
+              <div class="mood-group" role="group" aria-labelledby="mood-group-label">
+                <button class="mood-btn" type="button" data-mood="restless" aria-pressed="true">Restless</button>
+                <button class="mood-btn" type="button" data-mood="drained" aria-pressed="false">Drained</button>
+                <button class="mood-btn" type="button" data-mood="okay" aria-pressed="false">Okay</button>
+                <button class="mood-btn" type="button" data-mood="overwhelmed" aria-pressed="false">Overwhelmed</button>
+              </div>
+
+              <div class="reply-box" aria-live="polite">
+                <div class="reply-head">
+                  <p class="reply-meta" id="demo-reply-meta">Scripted sample reply for Restless</p>
+                  <button class="reply-reset" id="demo-reset-reply" type="button" hidden>Back to mood reply</button>
+                </div>
+                <p class="reply-echo" id="demo-user-echo" hidden></p>
+                <p class="reply-text" id="demo-reply-text">When your head keeps circling, writing down the loudest single task can take some pressure off. Pick one thing that can wait until tomorrow and leave it out of tonight.</p>
+                <p class="reply-prompt" id="demo-reply-prompt">Follow-up: did anything specific kick this off today, or has it built up over the week?</p>
+              </div>
+
+              <form class="demo-form" id="demo-form" novalidate>
+                <div class="label-row">
+                  <label class="field-label" for="demo-note">Test a sample prompt</label>
+                  <span class="char-count mono" id="demo-char-count" aria-live="off">0/160</span>
+                </div>
+                <div class="input-row">
+                  <input class="text-input" id="demo-note" name="note" type="text" maxlength="160" aria-describedby="demo-form-message" placeholder="Example: Can't switch off after work">
+                  <button class="btn btn-ink" type="submit">Preview reply</button>
+                </div>
+                <div class="chip-row">
+                  <span>Try:</span>
+                  <button class="prompt-chip" type="button" data-prompt="Can't switch off after work">Can't switch off after work</button>
+                  <button class="prompt-chip" type="button" data-prompt="Slept five hours again">Slept five hours again</button>
+                  <button class="prompt-chip" type="button" data-prompt="Thoughts won't stop racing">Thoughts won't stop racing</button>
+                  <button class="prompt-chip" type="button" data-prompt="Thinking about a therapist">Thinking about a therapist</button>
+                </div>
+                <p class="form-message" id="demo-form-message" aria-live="polite"></p>
+              </form>
             </div>
 
-            <div class="reply-box" aria-live="polite">
-              <div class="reply-head">
-                <p class="reply-meta" id="demo-reply-meta">Scripted sample reply for Restless</p>
-                <button class="reply-reset" id="demo-reset-reply" type="button" hidden>Back to mood reply</button>
-              </div>
-              <p class="reply-echo" id="demo-user-echo" hidden></p>
-              <p class="reply-text" id="demo-reply-text">When your head keeps circling, writing down the loudest single task can take some pressure off. Pick one thing that can wait until tomorrow and leave it out of tonight.</p>
-              <p class="reply-prompt" id="demo-reply-prompt">Follow-up: did anything specific kick this off today, or has it built up over the week?</p>
-            </div>
-
-            <form class="demo-form" id="demo-form" novalidate>
-              <div class="label-row">
-                <label class="field-label" for="demo-note">Test a sample prompt</label>
-                <span class="char-count tabular" id="demo-char-count" aria-live="off">0/160</span>
-              </div>
-              <div class="demo-input-row">
-                <input class="text-input" id="demo-note" name="note" type="text" maxlength="160" aria-describedby="demo-form-message" placeholder="Example: Can't switch off after work">
-                <button class="btn btn-primary" type="submit">Preview reply</button>
-              </div>
-              <div class="chip-row">
-                <span>Try:</span>
-                <button class="prompt-chip" type="button" data-prompt="Can't switch off after work">Can't switch off after work</button>
-                <button class="prompt-chip" type="button" data-prompt="Slept five hours again">Slept five hours again</button>
-                <button class="prompt-chip" type="button" data-prompt="Thoughts won't stop racing">Thoughts won't stop racing</button>
-                <button class="prompt-chip" type="button" data-prompt="Thinking about a therapist">Thinking about a therapist</button>
-              </div>
-              <p class="form-message" id="demo-form-message" aria-live="polite"></p>
-            </form>
-
-            <div class="chart-block">
+            <div class="demo-pane">
               <div class="chart-header">
                 <span class="chart-title">Weekly mood and sleep trend</span>
-                <span class="chart-summary tabular" id="chart-summary">Sample average: mood 5.6/10, sleep 6.6h</span>
+                <span class="chart-summary mono" id="chart-summary">Sample average: mood 5.6/10, sleep 6.6h</span>
               </div>
-              <p class="chart-day-readout tabular" id="chart-day-readout" aria-live="polite">Thu: mood 4/10, sleep 5.4h</p>
+              <p class="chart-day-readout mono" id="chart-day-readout" aria-live="polite">Thu: mood 4/10, sleep 5.4h</p>
               <svg class="trend-svg" id="trend-chart" viewBox="0 0 560 210" role="group" aria-label="Sample seven-day mood and sleep trend for Restless state">
                 <defs>
                   <linearGradient id="moodAreaFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" style="stop-color: var(--accent); stop-opacity: 0.2;"></stop>
-                    <stop offset="100%" style="stop-color: var(--accent); stop-opacity: 0;"></stop>
+                    <stop offset="0%" style="stop-color: var(--forest); stop-opacity: 0.22;"></stop>
+                    <stop offset="100%" style="stop-color: var(--forest); stop-opacity: 0;"></stop>
                   </linearGradient>
                 </defs>
                 <g id="chart-grid"></g>
@@ -122,246 +160,541 @@
               <p class="chart-caption">Sample 7-day figures. Solid line: mood (1 to 10). Dashed line: hours slept. Select any day to read exact values.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="demo-showcase">
-            <figure>
-              <div class="media-frame">
-                <img src="images/app-showcase.webp" width="1400" height="933" loading="lazy" alt="Phone mockup showing the Lumora home screen with a weekly mood chart, journal and breathing buttons, and a voice chat prompt">
-              </div>
-              <figcaption class="media-caption">Mobile app concept</figcaption>
+    <section class="section" id="why-lumora" aria-labelledby="why-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="hand-note">the scattered-app tax</span>
+          <h2 id="why-heading">Support should not live across five disconnected apps</h2>
+          <p>When notes sit in one tool, sleep data in another, and therapy intake in email, spotting patterns takes extra energy on bad weeks.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <span class="stack-tag stack-tag-sky">Notes app</span>
+            <h3>Phone notes</h3>
+            <p>Unsearchable fragments mixed with shopping lists and reminders.</p>
+          </div>
+          <div class="stack-card">
+            <span class="stack-tag stack-tag-sage">Sleep log</span>
+            <h3>Sleep tracker</h3>
+            <p>Hours recorded on a chart with no context for stress or workload.</p>
+          </div>
+          <div class="stack-card">
+            <span class="stack-tag stack-tag-apricot">Timers</span>
+            <h3>Meditation timer</h3>
+            <p>Audio tracks separated from the moment a panic spike hits.</p>
+          </div>
+          <div class="stack-card">
+            <span class="stack-tag stack-tag-coral">Chatbots</span>
+            <h3>Generic chatbots</h3>
+            <p>Conversations that forget prior context or train external ad models.</p>
+          </div>
+          <div class="stack-card">
+            <span class="stack-tag">Intake</span>
+            <h3>Clinic intake forms</h3>
+            <p>Repeating the same backstory before every new therapy session.</p>
+          </div>
+          <div class="stack-card stack-card-lumora">
+            <span class="stack-tag">Lumora</span>
+            <h3>One connected space</h3>
+            <p>AI check-ins, mood and sleep logs, a private journal, and optional therapist summary handover stay linked inside one account.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="highlights" aria-labelledby="highlights-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="highlights-heading">Everything around your day, handled privately</h2>
+          <p>Step through the six core parts of Lumora to see how each one fits together.</p>
+        </div>
+
+        <div class="highlights-bar">
+          <div class="highlight-tabs" role="tablist" aria-label="Lumora highlights">
+            <button class="highlight-tab" id="tab-companion" type="button" role="tab" aria-selected="true" aria-controls="panel-companion">AI companion</button>
+            <button class="highlight-tab" id="tab-night" type="button" role="tab" aria-selected="false" aria-controls="panel-night" tabindex="-1">Night hours</button>
+            <button class="highlight-tab" id="tab-patterns" type="button" role="tab" aria-selected="false" aria-controls="panel-patterns" tabindex="-1">Mood patterns</button>
+            <button class="highlight-tab" id="tab-journal" type="button" role="tab" aria-selected="false" aria-controls="panel-journal" tabindex="-1">Private journal</button>
+            <button class="highlight-tab" id="tab-therapists" type="button" role="tab" aria-selected="false" aria-controls="panel-therapists" tabindex="-1">Therapists</button>
+            <button class="highlight-tab" id="tab-privacy" type="button" role="tab" aria-selected="false" aria-controls="panel-privacy" tabindex="-1">Privacy</button>
+          </div>
+
+          <div class="highlight-controls">
+            <button class="circle-btn" id="highlight-prev" type="button" aria-label="Previous highlight">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="10 3.5 5.5 8 10 12.5"></polyline>
+              </svg>
+            </button>
+            <span class="highlight-counter mono" id="highlight-counter" aria-live="polite">1 / 6</span>
+            <button class="circle-btn" id="highlight-next" type="button" aria-label="Next highlight">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 3.5 10.5 8 6 12.5"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="highlight-stage">
+          <div class="highlight-panel" id="panel-companion" role="tabpanel" aria-labelledby="tab-companion">
+            <figure class="highlight-media">
+              <img src="images/ai-companion.webp" width="1400" height="933" loading="lazy" alt="A woman sitting on a sofa reading and replying to the Lumora companion app on her phone">
             </figure>
-            <dl class="showcase-notes">
-              <div class="detail-row">
-                <dt>Home overview</dt>
-                <dd>Weekly mood line, journal shortcut, and breathing exercise</dd>
-              </div>
-              <div class="detail-row">
-                <dt>Voice input</dt>
-                <dd>Tap-to-talk check-in with saved text transcript</dd>
-              </div>
-            </dl>
+            <div class="highlight-copy">
+              <h3>Talk or type when thoughts get loud</h3>
+              <p>Switch between speaking and typing inside the same conversation. Short breathing and grounding exercises open inside the thread instead of another tab.</p>
+              <dl class="highlight-facts">
+                <div class="highlight-fact">
+                  <dt>Voice or text in one thread</dt>
+                  <dd>Start a check-in by voice on a walk and read the transcript later.</dd>
+                </div>
+                <div class="highlight-fact">
+                  <dt>Memory you control</dt>
+                  <dd>Keep optional context from past chats, or delete single topics whenever you want.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="highlight-panel" id="panel-night" role="tabpanel" aria-labelledby="tab-night" hidden>
+            <figure class="highlight-media">
+              <img src="images/always-available.webp" width="1400" height="763" loading="lazy" alt="A woman sitting on her bed late at night using her phone in a dim bedroom">
+            </figure>
+            <div class="highlight-copy">
+              <h3>Support after midnight, without waiting for morning</h3>
+              <p>Open Lumora before a hard meeting, after a rough shift, or at 2am when sleep stops cooperating. Replies arrive without booking a slot.</p>
+              <dl class="highlight-facts">
+                <div class="highlight-fact">
+                  <dt>No office-hour wait</dt>
+                  <dd>Check in whenever thoughts wake you up, by text or low-volume voice.</dd>
+                </div>
+                <div class="highlight-fact">
+                  <dt>Emergency notice</dt>
+                  <dd>Lumora supports everyday reflection and does not replace emergency care. Crisis helplines stay visible in the app.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="highlight-panel" id="panel-patterns" role="tabpanel" aria-labelledby="tab-patterns" hidden>
+            <figure class="highlight-media">
+              <img src="images/mood-tracking.webp" width="1400" height="763" loading="lazy" alt="A woman at a wooden desk reviewing a wellness dashboard with weekly emotional balance, sleep quality, and stress charts">
+            </figure>
+            <div class="highlight-copy">
+              <h3>Weekly mood and sleep patterns you can read</h3>
+              <p>Pair short daily check-ins with sleep hours so shifts stand out plainly across weeks instead of blurring together.</p>
+              <dl class="highlight-facts">
+                <div class="highlight-fact">
+                  <dt>Mood check-ins</dt>
+                  <dd>Record how a day felt in a few words without filling out long questionnaires.</dd>
+                </div>
+                <div class="highlight-fact">
+                  <dt>Sleep and energy logs</dt>
+                  <dd>Compare rest hours beside stress notes to spot repeating dips.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="highlight-panel" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" hidden>
+            <figure class="highlight-media">
+              <img src="images/journaling.webp" width="1400" height="763" loading="lazy" alt="A man writing journal entries on a tablet with a stylus beside a rainy window">
+            </figure>
+            <div class="highlight-copy">
+              <h3>A private journal built for rough weeks</h3>
+              <p>Write freeform entries or open one prompt when a blank page feels too wide. Search past months to revisit what helped before.</p>
+              <dl class="highlight-facts">
+                <div class="highlight-fact">
+                  <dt>Freeform or prompted</dt>
+                  <dd>Skip prompts completely on busy nights, or request one focused question.</dd>
+                </div>
+                <div class="highlight-fact">
+                  <dt>Searchable history</dt>
+                  <dd>Find old notes by topic, date, or mood state without scrolling endlessly.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="highlight-panel" id="panel-therapists" role="tabpanel" aria-labelledby="tab-therapists" hidden>
+            <figure class="highlight-media highlight-media-therapist">
+              <img src="images/human-connection.webp" width="1024" height="1024" loading="lazy" alt="A woman holding a smartphone during a video session with a smiling licensed therapist">
+            </figure>
+            <div class="highlight-copy">
+              <h3>Licensed therapists when you want a person</h3>
+              <p>Some weeks call for a trained clinician. Book vetted therapists inside Lumora and approve a short summary beforehand only if you choose.</p>
+              <dl class="highlight-facts">
+                <div class="highlight-fact">
+                  <dt>Video, voice, or text</dt>
+                  <dd>Pick the session format that feels workable each week.</dd>
+                </div>
+                <div class="highlight-fact">
+                  <dt>Opt-in summary handover</dt>
+                  <dd>Review every line before sharing recent notes. Nothing transfers without approval.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="highlight-panel" id="panel-privacy" role="tabpanel" aria-labelledby="tab-privacy" hidden>
+            <figure class="highlight-media">
+              <img src="images/privacy.webp" width="1400" height="933" loading="lazy" alt="A smartphone behind a clear glass shield displaying encryption and data control toggles">
+            </figure>
+            <div class="highlight-copy">
+              <h3>Your conversations stay yours</h3>
+              <p>Personal notes should never double as ad inventory. Privacy settings work as direct switches you can inspect and reverse.</p>
+              <dl class="highlight-facts">
+                <div class="highlight-fact">
+                  <dt>Encrypted storage</dt>
+                  <dd>Conversations and journal entries are encrypted in transit and at rest.</dd>
+                </div>
+                <div class="highlight-fact">
+                  <dt>Export and deletion</dt>
+                  <dd>Download your records or erase your account from settings at any time.</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band band-canvas" id="companion" aria-labelledby="companion-heading">
-      <div class="wrap split-grid">
-        <div class="split-copy">
-          <h2 id="companion-heading">Talk or type when thoughts get loud</h2>
-          <p>Switch between speaking and typing inside the same conversation, whether you have two minutes on a walk or half an hour on the couch. When stress spikes, Lumora offers short breathing or grounding steps right inside the thread instead of burying them in another tab.</p>
-          <dl class="detail-list">
-            <div class="detail-row">
-              <dt>Voice or text in one thread</dt>
-              <dd>Start a check-in by voice when typing feels like work, then read back the transcript later when things slow down.</dd>
-            </div>
-            <div class="detail-row">
-              <dt>Memory you control</dt>
-              <dd>Keep optional context from past chats so you can skip repeating background, or clear individual topics from memory whenever you want.</dd>
-            </div>
-          </dl>
-        </div>
-        <figure class="media-frame split-media">
-          <img src="images/ai-companion.webp" width="1400" height="933" loading="lazy" alt="A woman sitting on a sofa reading and replying to the Lumora companion app on her phone">
-        </figure>
-      </div>
-    </section>
-
-    <section class="band night-band" id="night" aria-labelledby="night-heading">
-      <div class="wrap split-grid split-grid-night">
-        <figure class="media-frame split-media">
-          <img src="images/always-available.webp" width="1400" height="763" loading="lazy" alt="A woman sitting on her bed late at night using her phone in a dim bedroom">
-        </figure>
-        <div class="split-copy">
-          <h2 id="night-heading">Support after midnight, without waiting for morning</h2>
-          <p>Worry rarely waits for business hours. Open Lumora before a hard meeting, after a rough day, or at 2am when sleep stops cooperating, and you get an immediate response without scheduling a slot.</p>
-          <p class="night-note">Lumora supports everyday reflection and does not replace emergency care. Crisis helplines stay visible inside the app.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-surface" id="journal" aria-labelledby="journal-heading">
+    <section class="section" id="programs" aria-labelledby="programs-heading">
       <div class="wrap">
-        <div class="section-intro">
-          <h2 id="journal-heading">Daily notes that turn into readable patterns</h2>
-          <p>Write a few lines a day or keep longer entries when you need to sort through a week. Over time, Lumora pairs your notes with sleep and mood entries so shifts stand out plainly.</p>
-        </div>
-
-        <div class="journal-photos">
-          <figure class="media-frame">
-            <img src="images/mood-tracking.webp" width="1400" height="763" loading="lazy" alt="A woman at a wooden desk reviewing a wellness dashboard with weekly emotional balance, sleep quality, and stress charts">
-          </figure>
-          <figure class="media-frame">
-            <img src="images/journaling.webp" width="1400" height="763" loading="lazy" alt="A man writing journal entries on a tablet with a stylus beside a rainy window">
-          </figure>
-        </div>
-
-        <dl class="journal-list">
-          <div class="detail-row">
-            <dt>Written entries</dt>
-            <dd>Write freeform notes, or open a single prompt when a blank page feels too wide.</dd>
-          </div>
-          <div class="detail-row">
-            <dt>Mood check-ins</dt>
-            <dd>Record how a day felt in a few words so gradual shifts stay visible over weeks.</dd>
-          </div>
-          <div class="detail-row">
-            <dt>Sleep and energy logs</dt>
-            <dd>View weekly sleep hours beside mood notes to spot links between rest and stress.</dd>
-          </div>
-          <div class="detail-row">
-            <dt>Searchable history</dt>
-            <dd>Look back across months to see which habits helped during earlier rough weeks.</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="band band-canvas split-flip" id="support" aria-labelledby="support-heading">
-      <div class="wrap split-grid">
-        <figure class="media-frame therapist-media split-media-wrap">
-          <img src="images/human-connection.webp" width="1024" height="1024" loading="lazy" alt="A woman holding a smartphone during a video session with a smiling licensed therapist">
-        </figure>
-        <div class="split-copy">
-          <h2 id="support-heading">Licensed therapists when you want a person</h2>
-          <p>Automated check-ins can help between sessions, but some weeks call for a trained clinician. Book directly with vetted therapists inside Lumora, and decide beforehand whether to share a short summary of your recent notes.</p>
-          <dl class="detail-list">
-            <div class="detail-row">
-              <dt>Session formats</dt>
-              <dd>Meet by video, voice, or text depending on what feels workable that week.</dd>
-            </div>
-            <div class="detail-row">
-              <dt>Opt-in summary handover</dt>
-              <dd>Review and approve a brief note from recent check-ins before sending it to your therapist. Nothing transfers without your choice.</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-surface" id="programs" aria-labelledby="programs-heading">
-      <div class="wrap">
-        <div class="section-intro">
+        <div class="section-head">
           <h2 id="programs-heading">Structured programs at your own pace</h2>
           <p>Short guided tracks built with clinicians, with no daily streak penalties.</p>
         </div>
-        <div class="programs-layout">
-          <figure class="media-frame programs-media">
+
+        <div class="programs-grid">
+          <figure class="programs-photo">
             <img src="images/healing.webp" width="1200" height="654" loading="lazy" alt="A glass heart shape laced with green vines and small leaves">
           </figure>
-          <div class="programs-list">
-            <details class="program-item" open>
-              <summary class="program-summary">
-                <h3 class="program-title">Anxiety</h3>
-                <span class="program-gist">Identify repeating thought loops and practice grounding steps during high-stress days.</span>
-                <svg class="program-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
-                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
-                </svg>
-              </summary>
-              <div class="program-body">
-                <p class="program-prompt">Sample prompt: Write down the worry repeating today, then note one concrete action you can take in the next 24 hours.</p>
-              </div>
-            </details>
-            <details class="program-item">
-              <summary class="program-summary">
-                <h3 class="program-title">Grief</h3>
-                <span class="program-gist">Work through loss in short, unhurried readings and private writing prompts you can pause at any time.</span>
-                <svg class="program-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
-                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
-                </svg>
-              </summary>
-              <div class="program-body">
-                <p class="program-prompt">Sample prompt: Name one memory or routine that feels heavy this week, without trying to wrap it up neatly.</p>
-              </div>
-            </details>
-            <details class="program-item">
-              <summary class="program-summary">
-                <h3 class="program-title">Burnout</h3>
-                <span class="program-gist">Track workload pressure alongside sleep and recovery habits to spot early warning signs sooner.</span>
-                <svg class="program-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
-                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
-                </svg>
-              </summary>
-              <div class="program-body">
-                <p class="program-prompt">Sample prompt: Which recurring task drained your energy most this week, and what small boundary would reduce it?</p>
-              </div>
-            </details>
-            <details class="program-item">
-              <summary class="program-summary">
-                <h3 class="program-title">Self-worth</h3>
-                <span class="program-gist">Examine self-critical habits using structured reflection exercises rather than forced positivity.</span>
-                <svg class="program-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
-                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
-                </svg>
-              </summary>
-              <div class="program-body">
-                <p class="program-prompt">Sample prompt: Quote one harsh sentence you told yourself today, then rewrite it as a neutral fact.</p>
-              </div>
-            </details>
+
+          <div class="folders-stack">
+            <div class="folder-item folder-lime">
+              <span class="folder-tab-ear mono">TRACK 01</span>
+              <details class="folder-card" open>
+                <summary class="folder-summary">
+                  <span class="folder-summary-copy">
+                    <h3 class="program-title">Anxiety</h3>
+                    <span class="folder-gist">Identify repeating thought loops and practice grounding steps during high-stress days.</span>
+                  </span>
+                  <span class="plus-circle" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                      <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                      <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="folder-body">
+                  <p>Sample prompt: Write down the worry repeating today, then note one concrete action you can take in the next 24 hours.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="folder-item folder-sky">
+              <span class="folder-tab-ear mono">TRACK 02</span>
+              <details class="folder-card">
+                <summary class="folder-summary">
+                  <span class="folder-summary-copy">
+                    <h3 class="program-title">Grief</h3>
+                    <span class="folder-gist">Work through loss in short, unhurried readings and private writing prompts.</span>
+                  </span>
+                  <span class="plus-circle" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                      <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                      <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="folder-body">
+                  <p>Sample prompt: Name one memory or routine that feels heavy this week, without trying to wrap it up neatly.</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="folder-item folder-apricot">
+              <span class="folder-tab-ear mono">TRACK 03</span>
+              <details class="folder-card">
+                <summary class="folder-summary">
+                  <span class="folder-summary-copy">
+                    <h3 class="program-title">Burnout</h3>
+                    <span class="folder-gist">Track workload pressure beside sleep and recovery habits to spot warning signs sooner.</span>
+                  </span>
+                  <span class="plus-circle" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                      <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                      <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="folder-body">
+                  <p>Sample prompt: Which recurring task drained your energy most this week, and what small boundary would reduce it?</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="folder-item folder-sage">
+              <span class="folder-tab-ear mono">TRACK 04</span>
+              <details class="folder-card">
+                <summary class="folder-summary">
+                  <span class="folder-summary-copy">
+                    <h3 class="program-title">Self-worth</h3>
+                    <span class="folder-gist">Examine self-critical habits using structured reflection rather than forced positivity.</span>
+                  </span>
+                  <span class="plus-circle" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                      <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                      <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="folder-body">
+                  <p>Sample prompt: Quote one harsh sentence you told yourself today, then rewrite it as a neutral fact.</p>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band band-canvas" id="privacy" aria-labelledby="privacy-heading">
-      <div class="wrap split-grid">
-        <figure class="media-frame privacy-media">
-          <img src="images/privacy.webp" width="1400" height="933" loading="lazy" alt="A smartphone behind a clear glass shield displaying encryption and data control toggles">
-        </figure>
-        <div class="split-copy">
-          <h2 id="privacy-heading">Your conversations stay yours</h2>
-          <p>Personal notes should never double as ad inventory. Lumora treats privacy settings as direct controls you can inspect and reverse.</p>
-          <dl class="detail-list">
-            <div class="detail-row">
-              <dt>Encrypted storage</dt>
-              <dd>Conversations and journal entries are encrypted in transit and at rest.</dd>
-            </div>
-            <div class="detail-row">
-              <dt>Zero ad tracking</dt>
-              <dd>Lumora does not sell entries, show targeted ads, or share notes with data brokers.</dd>
-            </div>
-            <div class="detail-row">
-              <dt>Export and deletion</dt>
-              <dd>Download your records or permanently delete your account from settings at any time.</dd>
-            </div>
-          </dl>
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="features-heading">What is included across every part of a week</h2>
+          <p>Core tools organized by stage, from a two-minute check-in to clinician sessions.</p>
+        </div>
+
+        <div class="features-stages">
+          <div class="stage-box">
+            <span class="stage-badge stage-badge-lime">Check in</span>
+            <h3>Start where your head is</h3>
+            <ul class="stage-list">
+              <li><strong>Text and voice threads</strong><span>Talk or type inside one continuous chat log.</span></li>
+              <li><strong>Quick mood tags</strong><span>Log how the day feels in under ten seconds.</span></li>
+              <li><strong>Grounding prompts</strong><span>Short breathing resets right inside the active chat.</span></li>
+            </ul>
+          </div>
+
+          <div class="stage-box">
+            <span class="stage-badge stage-badge-sky">Reflect</span>
+            <h3>Turn daily notes into context</h3>
+            <ul class="stage-list">
+              <li><strong>Private journal</strong><span>Freeform pages with optional focused prompts.</span></li>
+              <li><strong>Sleep and energy overlay</strong><span>Read weekly mood curves beside hours slept.</span></li>
+              <li><strong>Searchable archive</strong><span>Find past rough stretches and what helped.</span></li>
+            </ul>
+          </div>
+
+          <div class="stage-box">
+            <span class="stage-badge stage-badge-apricot">Connect</span>
+            <h3>Bring in human support when needed</h3>
+            <ul class="stage-list">
+              <li><strong>Licensed therapists</strong><span>Book video, voice, or text sessions directly.</span></li>
+              <li><strong>Opt-in summary handover</strong><span>Approve a short recap before sharing anything.</span></li>
+              <li><strong>Moderated circles</strong><span>Small topic groups where aliases stay optional.</span></li>
+            </ul>
+          </div>
+
+          <div class="stage-box">
+            <span class="stage-badge stage-badge-sage">Stay in control</span>
+            <h3>Own every record you write</h3>
+            <ul class="stage-list">
+              <li><strong>Memory controls</strong><span>Clear single topics or turn memory off completely.</span></li>
+              <li><strong>Zero ad tracking</strong><span>No targeted ads and no data broker sales.</span></li>
+              <li><strong>Export and deletion</strong><span>Download your entries or erase the account anytime.</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="community-band" id="community" aria-labelledby="community-heading">
-      <img class="community-bg" src="images/community.webp" width="1408" height="768" loading="lazy" alt="A group of adults walking together along a garden path">
-      <div class="community-scrim" aria-hidden="true"></div>
+    <section class="section" id="community" aria-labelledby="community-heading">
       <div class="wrap">
-        <div class="community-content">
-          <h2 id="community-heading">Moderated groups for shared situations</h2>
-          <p>Join small, moderated topic groups with people working through similar weeks. Post under an alias, read without posting, or leave a group in one tap.</p>
+        <div class="community-card">
+          <img src="images/community.webp" width="1408" height="768" loading="lazy" alt="A group of adults walking together along a garden path">
+          <div class="community-scrim" aria-hidden="true"></div>
+          <div class="community-copy">
+            <h2 id="community-heading">Moderated groups for shared situations</h2>
+            <p>Join small, moderated topic groups with people working through similar weeks. Post under an alias, read without posting, or leave a group in one tap.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="access-band" id="early-access" aria-labelledby="access-heading">
-      <img class="access-bg" src="images/cta.webp" width="1376" height="768" loading="lazy" alt="">
-      <div class="access-scrim" aria-hidden="true"></div>
+    <section class="section" id="roadmap" aria-labelledby="roadmap-heading">
       <div class="wrap">
-        <div class="access-content">
-          <h2 id="access-heading">Follow Lumora before launch</h2>
-          <p>Lumora is a concept preview. Save your email locally in this browser to test the waitlist flow, or email hello@lumora.example directly.</p>
+        <div class="section-head">
+          <span class="hand-note">built step by step</span>
+          <h2 id="roadmap-heading">What is built now and what comes next</h2>
+          <p>No invented launch dates. Here is the current development order for Lumora.</p>
+        </div>
 
-          <form class="access-form" id="access-form" novalidate>
-            <label class="field-label" for="waitlist-email">Email address</label>
-            <div class="access-input-row">
-              <input class="text-input" id="waitlist-email" name="email" type="email" autocomplete="email" aria-describedby="access-feedback" placeholder="name@domain.com">
-              <button class="btn btn-on-dark-primary" type="submit">Request early access</button>
+        <div class="roadmap-grid">
+          <article class="roadmap-card">
+            <div class="roadmap-top">
+              <span class="roadmap-phase mono">PHASE 01</span>
+              <span class="roadmap-status status-lime">Preview live</span>
             </div>
-            <p class="access-limit">Planned for iOS and Android. No payment details requested.</p>
-            <p class="access-feedback" id="access-feedback" aria-live="polite"></p>
-            <button class="btn btn-on-dark-secondary access-reset" id="access-reset" type="button" hidden>Clear saved email</button>
-          </form>
+            <h3>Web concept and check-in demo</h3>
+            <p>Public overview site, scripted check-in preview, interactive 7-day sample chart, and local early-access form.</p>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-top">
+              <span class="roadmap-phase mono">PHASE 02</span>
+              <span class="roadmap-status status-sky">In development</span>
+            </div>
+            <h3>iOS and Android companion beta</h3>
+            <p>Encrypted voice and text threads, daily mood and sleep logs, private journal search, and memory controls.</p>
+          </article>
+
+          <article class="roadmap-card">
+            <div class="roadmap-top">
+              <span class="roadmap-phase mono">PHASE 03</span>
+              <span class="roadmap-status status-apricot">Planned next</span>
+            </div>
+            <h3>Clinician booking and circles</h3>
+            <p>Vetted therapist video sessions, opt-in summary handover, and small moderated topic groups.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="early-access" aria-labelledby="access-heading">
+      <div class="wrap">
+        <div class="access-grid">
+          <div class="access-card" id="access-card" data-platform="ios">
+            <h2 id="access-heading">Follow Lumora before launch</h2>
+            <p>Pick your preferred platform and test the waitlist preview. Saved entries stay in this browser only, or email hello@lumora.example directly.</p>
+
+            <div class="platform-toggle" role="group" aria-label="Preferred platform">
+              <button class="platform-btn" type="button" data-platform="ios" aria-pressed="true">iOS</button>
+              <button class="platform-btn" type="button" data-platform="android" aria-pressed="false">Android</button>
+            </div>
+
+            <form class="access-form" id="access-form" novalidate>
+              <label class="field-label" for="waitlist-email">Email address</label>
+              <div class="input-row">
+                <input class="text-input" id="waitlist-email" name="email" type="email" autocomplete="email" aria-describedby="access-feedback" placeholder="name@domain.com">
+                <button class="btn btn-ink" type="submit">Request early access</button>
+              </div>
+              <p class="access-limit">Planned for iOS and Android. No payment details requested.</p>
+              <p class="access-feedback" id="access-feedback" aria-live="polite"></p>
+              <button class="btn btn-outline access-reset" id="access-reset" type="button" hidden>Clear saved email</button>
+            </form>
+          </div>
+
+          <figure class="access-photo">
+            <img src="images/cta.webp" width="1376" height="768" loading="lazy" alt="A winding hillside trail beneath soft evening green light in the sky">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-heading">Common questions, direct answers</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <h3 class="faq-question">Is Lumora a crisis or emergency service?</h3>
+              <span class="plus-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </span>
+            </summary>
+            <p class="faq-answer">No. Lumora supports everyday reflection and does not provide medical diagnosis or emergency response. If you are in immediate danger, contact your local emergency number or a crisis helpline.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <h3 class="faq-question">Does Lumora sell journal notes or show ads?</h3>
+              <span class="plus-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </span>
+            </summary>
+            <p class="faq-answer">No. Lumora does not sell entries, run targeted advertising, or pass notes to data brokers. Conversations and journal entries are designed to be encrypted in transit and at rest.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <h3 class="faq-question">What gets shared with a therapist?</h3>
+              <span class="plus-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </span>
+            </summary>
+            <p class="faq-answer">Nothing transfers automatically. If you want to skip repeating background before a session, you can review and approve a short summary of recent notes before sending it.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <h3 class="faq-question">Can I speak instead of typing?</h3>
+              <span class="plus-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </span>
+            </summary>
+            <p class="faq-answer">Yes. The mobile app design supports voice and text inside the same thread, keeping a readable transcript so you can look back later.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <h3 class="faq-question">Are the iOS and Android apps available yet?</h3>
+              <span class="plus-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </span>
+            </summary>
+            <p class="faq-answer">Not yet. This site is a concept preview, and both mobile apps are in development. You can test the early-access preview form locally in your browser or email hello@lumora.example.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <h3 class="faq-question">Can I export or erase my entries?</h3>
+              <span class="plus-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <line x1="8" y1="2.5" x2="8" y2="13.5"></line>
+                  <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+                </svg>
+              </span>
+            </summary>
+            <p class="faq-answer">Yes. Exporting your records and permanently deleting your account from settings are core parts of Lumora's planned product design.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="outro-section" aria-label="Closing statement">
+      <div class="wrap">
+        <h2 class="sr-only">Private support, on your terms</h2>
+        <div class="outro-wave" aria-hidden="true">
+          <span>Private</span>
+          <span class="wave-up-sm">support,</span>
+          <span class="wave-up-lg">on</span>
+          <span class="wave-up-sm">your</span>
+          <span>terms</span>
         </div>
       </div>
     </section>
@@ -370,13 +703,13 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
-        <a class="wordmark" href="#top">Lumora</a>
+        <a class="wordmark" href="#top"><span class="wordmark-dot" aria-hidden="true"></span>Lumora</a>
         <nav aria-label="Footer navigation">
           <ul class="footer-links">
-            <li><a href="#companion">Companion</a></li>
-            <li><a href="#demo">Try a check-in</a></li>
-            <li><a href="#support">Therapists</a></li>
-            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#why-lumora">Why Lumora</a></li>
+            <li><a href="#highlights">Highlights</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="mailto:hello@lumora.example">hello@lumora.example</a></li>
             <li><a href="#top">Back to top</a></li>
           </ul>
@@ -402,39 +735,6 @@
       window.addEventListener("scroll", syncHeaderElevation, { passive: true });
       syncHeaderElevation();
 
-      const heroSection = document.querySelector(".hero");
-      const heroBg = document.querySelector(".hero-bg");
-      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let parallaxQueued = false;
-
-      function updateHeroParallax() {
-        parallaxQueued = false;
-        if (!heroSection || !heroBg) {
-          return;
-        }
-        if (motionQuery.matches) {
-          heroBg.style.setProperty("--hero-shift", "0px");
-          return;
-        }
-        const height = Math.max(1, heroSection.offsetHeight);
-        const progress = Math.min(1, Math.max(0, window.scrollY / height));
-        heroBg.style.setProperty("--hero-shift", (progress * 42).toFixed(1) + "px");
-      }
-
-      function scheduleHeroParallax() {
-        if (!parallaxQueued) {
-          parallaxQueued = true;
-          requestAnimationFrame(updateHeroParallax);
-        }
-      }
-
-      window.addEventListener("scroll", scheduleHeroParallax, { passive: true });
-      window.addEventListener("resize", scheduleHeroParallax);
-      if (motionQuery.addEventListener) {
-        motionQuery.addEventListener("change", updateHeroParallax);
-      }
-      updateHeroParallax();
-
       function setMenuOpen(isOpen, restoreFocus) {
         navMenu.classList.toggle("open", isOpen);
         navToggle.setAttribute("aria-expanded", String(isOpen));
@@ -445,8 +745,7 @@
       }
 
       navToggle.addEventListener("click", function () {
-        const nextOpen = !navMenu.classList.contains("open");
-        setMenuOpen(nextOpen, false);
+        setMenuOpen(!navMenu.classList.contains("open"), false);
       });
 
       navMenu.addEventListener("click", function (event) {
@@ -473,7 +772,7 @@
         }
       });
 
-      const trackedIds = ["companion", "demo", "support", "privacy"];
+      const trackedIds = ["why-lumora", "highlights", "features", "faq"];
       const navSectionLinks = Array.from(navMenu.querySelectorAll("a[href^='#']")).filter(function (link) {
         return trackedIds.includes(link.getAttribute("href").slice(1));
       });
@@ -532,6 +831,58 @@
         if (document.visibilityState === "visible") {
           syncCopyrightYear();
         }
+      });
+
+      const highlightTabs = Array.from(document.querySelectorAll(".highlight-tab"));
+      const highlightPanels = Array.from(document.querySelectorAll(".highlight-panel"));
+      const highlightCounter = document.getElementById("highlight-counter");
+      const highlightPrev = document.getElementById("highlight-prev");
+      const highlightNext = document.getElementById("highlight-next");
+      let currentHighlight = 0;
+
+      function showHighlight(index, moveFocus) {
+        const total = highlightTabs.length;
+        currentHighlight = (index + total) % total;
+        highlightTabs.forEach(function (tab, i) {
+          const active = i === currentHighlight;
+          tab.setAttribute("aria-selected", String(active));
+          tab.setAttribute("tabindex", active ? "0" : "-1");
+          if (active && moveFocus) {
+            tab.focus();
+          }
+        });
+        highlightPanels.forEach(function (panel, i) {
+          panel.hidden = i !== currentHighlight;
+        });
+        highlightCounter.textContent = (currentHighlight + 1) + " / " + total;
+      }
+
+      highlightTabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () {
+          showHighlight(i, false);
+        });
+        tab.addEventListener("keydown", function (event) {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            showHighlight(i + 1, true);
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            showHighlight(i - 1, true);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            showHighlight(0, true);
+          } else if (event.key === "End") {
+            event.preventDefault();
+            showHighlight(highlightTabs.length - 1, true);
+          }
+        });
+      });
+
+      highlightPrev.addEventListener("click", function () {
+        showHighlight(currentHighlight - 1, false);
+      });
+      highlightNext.addEventListener("click", function () {
+        showHighlight(currentHighlight + 1, false);
       });
 
       const moodStates = {
@@ -620,8 +971,6 @@
       const chartTargets = document.getElementById("chart-targets");
 
       let activeMoodKey = "restless";
-      let activeDayIndex = 3;
-
       const svgNS = "http://www.w3.org/2000/svg";
 
       function makeSvgEl(tag, attrs, text) {
@@ -641,12 +990,10 @@
         const right = 472;
         const stepX = (right - left) / (days.length - 1);
         const x = left + index * stepX;
-        activeDayIndex = index;
 
         chartActiveGuide.setAttribute("x1", x.toFixed(1));
         chartActiveGuide.setAttribute("x2", x.toFixed(1));
         chartActiveGuide.setAttribute("visibility", "visible");
-
         chartDayReadout.textContent = days[index] + ": mood " + state.mood[index] + "/10, sleep " + state.sleep[index].toFixed(1) + "h";
 
         Array.from(chartTargets.querySelectorAll(".chart-hit-target")).forEach(function (target, i) {
@@ -708,7 +1055,6 @@
 
         const moodLinePoints = moodCoords.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
         const sleepLinePoints = sleepCoords.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
-
         const areaPath = "M " + moodCoords[0].x.toFixed(1) + " " + bottom +
           " L " + moodCoords.map(function (p) { return p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(" L ") +
           " L " + moodCoords[moodCoords.length - 1].x.toFixed(1) + " " + bottom + " Z";
@@ -925,19 +1271,47 @@
       selectMood("restless");
 
       const STORAGE_KEY = "lumora_preview_email";
+      const PLATFORM_KEY = "lumora_preview_platform";
+      const accessCard = document.getElementById("access-card");
+      const platformButtons = Array.from(document.querySelectorAll(".platform-btn"));
       const accessForm = document.getElementById("access-form");
       const emailInput = document.getElementById("waitlist-email");
       const accessFeedback = document.getElementById("access-feedback");
       const accessReset = document.getElementById("access-reset");
+      let selectedPlatform = "ios";
+
+      function setPlatform(platform) {
+        selectedPlatform = platform === "android" ? "android" : "ios";
+        accessCard.setAttribute("data-platform", selectedPlatform);
+        platformButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.platform === selectedPlatform));
+        });
+      }
+
+      platformButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setPlatform(btn.dataset.platform);
+          try {
+            localStorage.setItem(PLATFORM_KEY, selectedPlatform);
+          } catch (err) {
+            // Ignore storage restrictions.
+          }
+        });
+      });
 
       function showSavedState(email) {
+        const label = selectedPlatform === "android" ? "Android" : "iOS";
         emailInput.removeAttribute("aria-invalid");
         accessFeedback.classList.remove("is-error");
-        accessFeedback.textContent = "Saved " + email + " locally in this browser only. Lumora is a concept site, so write to hello@lumora.example to contact the team.";
+        accessFeedback.textContent = "Saved " + email + " (" + label + ") locally in this browser only. Lumora is a concept site, so write to hello@lumora.example to contact the team.";
         accessReset.hidden = false;
       }
 
       try {
+        const storedPlatform = localStorage.getItem(PLATFORM_KEY);
+        if (storedPlatform) {
+          setPlatform(storedPlatform);
+        }
         const existingEmail = localStorage.getItem(STORAGE_KEY);
         if (existingEmail) {
           emailInput.value = existingEmail;
@@ -980,6 +1354,7 @@
 
         try {
           localStorage.setItem(STORAGE_KEY, email);
+          localStorage.setItem(PLATFORM_KEY, selectedPlatform);
         } catch (err) {
           // Continue with in-memory confirmation when localStorage is unavailable.
         }
